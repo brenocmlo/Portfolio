@@ -93,13 +93,13 @@ export default function Hero() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.75 }}
-          className="flex items-center justify-center gap-6 text-slate-400"
+          className="flex items-center justify-center gap-3 text-slate-400"
         >
           <a
             href="https://github.com/brenocmlo"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-accent-cyan hover:scale-110 transition-all"
+            className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-xl hover:bg-white/5 hover:text-accent-cyan hover:scale-105 transition-all"
             aria-label="GitHub Profile"
           >
             <svg
@@ -119,7 +119,7 @@ export default function Hero() {
             href="https://www.linkedin.com/in/breno-camelo"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-accent-cyan hover:scale-110 transition-all"
+            className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-xl hover:bg-white/5 hover:text-accent-cyan hover:scale-105 transition-all"
             aria-label="LinkedIn Profile"
           >
             <svg
@@ -138,7 +138,7 @@ export default function Hero() {
           </a>
           <a
             href="mailto:brenocmesquita@gmail.com"
-            className="hover:text-accent-cyan hover:scale-110 transition-all"
+            className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-xl hover:bg-white/5 hover:text-accent-cyan hover:scale-105 transition-all"
             aria-label="Email Breno"
           >
             <Mail className="w-5 h-5" />

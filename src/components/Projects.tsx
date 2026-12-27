@@ -122,7 +122,7 @@ export default function Projects() {
             <button
               key={filter.id}
               onClick={() => setActiveFilter(filter.id)}
-              className={`px-6 py-2.5 rounded-xl text-xs md:text-sm font-bold uppercase tracking-wider transition-all duration-300 border cursor-pointer ${
+              className={`min-h-[44px] px-6 py-2.5 rounded-xl text-xs md:text-sm font-bold uppercase tracking-wider transition-all duration-300 border cursor-pointer ${
                 activeFilter === filter.id
                   ? 'bg-gradient-to-r from-accent-cyan to-accent-indigo text-white border-transparent shadow-[0_0_15px_rgba(6,182,212,0.3)] hover:scale-102'
                   : 'bg-white/5 border-white/5 hover:border-white/10 hover:bg-white/10 text-slate-400 hover:text-white'
