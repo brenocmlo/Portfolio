@@ -48,13 +48,27 @@
     "title": "Professional",
     "profissional": "Experience",
     "present": "Present",
+    "gogroup": {
+      "role": "Junior Commercial Operations Analyst",
+      "company": "Gogroup Brasil",
+      "period": "Dec 2026 - Present",
+      "bullet1": "Driving B2B commercial operations by bridging data, technology, and operational intelligence to support business decisions.",
+      "bullet2": "Structuring KPIs, automating commercial workflows, and delivering analytical support for operational efficiency and predictability."
+    },
     "bnb": {
-      "role": "Data Analysis and Engineering Intern",
-      "company": "Banco do Nordeste (BNB)",
-      "period": "Jan 2024 - Present",
-      "bullet1": "Working with ETL (Extract, Transform, Load) pipelines using SQL Server and RStudio for analytical processing.",
-      "bullet2": "Developing scripts to automate the processing of large-scale databases.",
-      "bullet3": "Creating and maintaining interactive dashboards in Power BI to monitor institutional performance KPIs."
+      "role": "Data Analysis & Engineering Fellow",
+      "company": "Banco do Nordeste do Brasil (BNB)",
+      "period": "Nov 2025 - Dec 2026",
+      "bullet1": "Built and maintained RAS and Infra-RAS indicator dashboards in Power BI, turning large operational datasets into clear decision-making tools.",
+      "bullet2": "Structured ETL pipelines (Data Manager, SQL Server, and RStudio) for an automated official-letters system with standardization and full traceability.",
+      "bullet3": "Wrote and optimized SQL Server queries, multi-source integrations, and data cleansing routines for consistent reporting."
+    },
+    "obraminds": {
+      "role": "Software Engineer",
+      "company": "Obraminds",
+      "period": "Jul 2026 - Nov 2026",
+      "bullet1": "Developed a Construction Expense Accountability platform in Next.js and TypeScript, bringing visibility and speed to financial workflows.",
+      "bullet2": "Built intelligent automation pipelines using n8n and AI to automatically compare final contracts against commercial proposals, flagging discrepancies in pricing, scope, deadlines, and critical clauses."
     },
     "freelancer": {
       "role": "Freelancer Web Developer (Full-Stack)",

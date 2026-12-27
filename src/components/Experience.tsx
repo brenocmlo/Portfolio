@@ -7,6 +7,16 @@ export default function Experience() {
 
   const experiences = [
     {
+      role: t('experience.gogroup.role'),
+      company: t('experience.gogroup.company'),
+      period: t('experience.gogroup.period'),
+      description: [
+        t('experience.gogroup.bullet1'),
+        t('experience.gogroup.bullet2')
+      ],
+      skills: ['Operações Comerciais B2B', t('about.skills.dataModeling'), 'BI & KPIs', t('about.skills.automation')]
+    },
+    {
       role: t('experience.bnb.role'),
       company: t('experience.bnb.company'),
       period: t('experience.bnb.period'),
@@ -15,7 +25,17 @@ export default function Experience() {
         t('experience.bnb.bullet2'),
         t('experience.bnb.bullet3')
       ],
-      skills: ['SQL Server', 'RStudio', t('about.skills.etl'), 'Power BI', t('about.skills.automation')]
+      skills: ['Power BI', 'SQL Server', 'RStudio', 'Data Manager', t('about.skills.etl')]
+    },
+    {
+      role: t('experience.obraminds.role'),
+      company: t('experience.obraminds.company'),
+      period: t('experience.obraminds.period'),
+      description: [
+        t('experience.obraminds.bullet1'),
+        t('experience.obraminds.bullet2')
+      ],
+      skills: ['Next.js', 'TypeScript', 'n8n', 'IA Aplicada', t('about.skills.automation')]
     },
     {
       role: t('experience.freelancer.role'),
@@ -26,18 +46,7 @@ export default function Experience() {
         t('experience.freelancer.bullet2'),
         t('experience.freelancer.bullet3')
       ],
-      skills: ['Next.js', 'React', 'Node.js', 'Tailwind CSS', 'RESTful APIs', 'SEO / Web Performance']
-    },
-    {
-      role: t('experience.ecommerce.role'),
-      company: t('experience.ecommerce.company'),
-      period: t('experience.ecommerce.period'),
-      description: [
-        t('experience.ecommerce.bullet1'),
-        t('experience.ecommerce.bullet2'),
-        t('experience.ecommerce.bullet3')
-      ],
-      skills: ['E-commerce', t('about.skills.stockManagement'), t('about.skills.databases'), t('about.skills.logistics'), t('about.skills.excel')]
+      skills: ['Next.js', 'React', 'Node.js', 'Tailwind CSS', 'Supabase', 'SEO / Web Performance']
     }
   ];
 

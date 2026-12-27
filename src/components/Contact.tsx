@@ -147,7 +147,7 @@ export default function Contact() {
                   GitHub
                 </a>
                 <a
-                  href="https://linkedin.com/in/brenocmlo"
+                  href="https://www.linkedin.com/in/breno-camelo"
                   target="_blank" rel="noopener noreferrer"
                   className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-300 border border-white/5 glass-panel hover:bg-white/5 hover:text-white transition-all"
                 >

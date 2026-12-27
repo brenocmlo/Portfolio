@@ -116,7 +116,7 @@ export default function Hero() {
             </svg>
           </a>
           <a
-            href="https://linkedin.com/in/brenocmlo" // Standard linkedin URL using the user handle as fallback
+            href="https://www.linkedin.com/in/breno-camelo"
             target="_blank"
             rel="noopener noreferrer"
             className="hover:text-accent-cyan hover:scale-110 transition-all"

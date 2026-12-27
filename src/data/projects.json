@@ -1,0 +1,178 @@
+[
+  {
+    "id": "gc-sistema",
+    "title": {
+      "pt-BR": "GC Sistema",
+      "en": "GC Sistema"
+    },
+    "subtitle": {
+      "pt-BR": "Gestão de Contratos de Obras",
+      "en": "Construction Contract Management"
+    },
+    "description": {
+      "pt-BR": "Sistema web completo para gestão de contratos e execução de obras de esquadrias e vidros. Centraliza orçamentos, contratos, medições, financeiro e automação com IA via Telegram e Gemini para extração estruturada de documentos.",
+      "en": "Full-stack web platform for managing glass and frame construction contracts. Centralizes proposals, on-site execution, measurements, billing, and AI automation via Telegram and Gemini for structured document extraction."
+    },
+    "image": "/gc_sistema_mockup.png",
+    "tags": ["Next.js 14", "TypeScript", "Supabase", "n8n", "IA"],
+    "icon": "building",
+    "accent": "cyan",
+    "link": "https://gc-sistema-nine.vercel.app",
+    "category": "systems",
+    "source": "manual"
+  },
+  {
+    "id": "listas-vip",
+    "title": {
+      "pt-BR": "Sistema de Listas VIPs",
+      "en": "VIP Lists System"
+    },
+    "subtitle": {
+      "pt-BR": "Gestão de Eventos e Baladas",
+      "en": "Events & Nightclubs Management"
+    },
+    "description": {
+      "pt-BR": "Aplicação Full-Stack para modernizar a gestão de listas de convidados. Oferece uma experiência sem atritos para o cliente garantir seu nome, e métricas centralizadas com ferramentas de portaria em tempo real para os produtores.",
+      "en": "Full-Stack application to modernize guest list management. Offers a frictionless experience for clients to secure their spots, and centralized metrics with real-time door management tools for event producers."
+    },
+    "image": "/listas_vip_mockup.png",
+    "tags": ["React", "Node.js", "Tailwind CSS", "Full-Stack"],
+    "icon": "crown",
+    "accent": "amber",
+    "link": "https://listas-vip.vercel.app/",
+    "category": "systems",
+    "source": "manual"
+  },
+  {
+    "id": "correai",
+    "title": {
+      "pt-BR": "CorreAI (CRM com IA)",
+      "en": "CorreAI (CRM with AI)"
+    },
+    "subtitle": {
+      "pt-BR": "CRM para Corretores de Imóveis",
+      "en": "CRM for Real Estate Agents"
+    },
+    "description": {
+      "pt-BR": "Plataforma inteligente de gestão de leads imobiliários que integra chatbots conversacionais baseados em LLMs locais (Ollama) para qualificação automática e um motor inteligente para recomendação de imóveis personalizados.",
+      "en": "An intelligent real estate lead management platform that integrates conversational chatbots based on local LLMs (Ollama) for automatic qualification and a smart engine for personalized property recommendations."
+    },
+    "image": "/correai_mockup.png",
+    "tags": ["Next.js", "Node.js", "Ollama LLM", "Tailwind CSS", "AI"],
+    "icon": "bot",
+    "accent": "cyan",
+    "link": null,
+    "category": "systems",
+    "source": "manual"
+  },
+  {
+    "id": "somosfisio",
+    "title": {
+      "pt-BR": "SomosFisio / VitareFisio",
+      "en": "SomosFisio / VitareFisio"
+    },
+    "subtitle": {
+      "pt-BR": "SaaS para Clínicas de Fisioterapia",
+      "en": "SaaS for Physiotherapy Clinics"
+    },
+    "description": {
+      "pt-BR": "Plataforma SaaS Full-Stack para administração de clínicas de fisioterapia. Contém fluxos completos de gestão clínica, agendamento de consultas semanais, prontuário eletrônico e acompanhamento visual do progresso de reabilitação dos pacientes.",
+      "en": "A Full-Stack SaaS platform for physiotherapy clinic administration. Features complete clinical management workflows, weekly appointment scheduling, electronic medical records, and visual patient rehabilitation progress tracking."
+    },
+    "image": "/somosfisio_mockup.png",
+    "tags": ["React", "Node.js", "PostgreSQL", "Tailwind CSS", "SaaS"],
+    "icon": "calendar",
+    "accent": "purple",
+    "link": "https://somosfisio.com.br",
+    "category": "systems",
+    "source": "manual"
+  },
+  {
+    "id": "crm-juridico",
+    "title": {
+      "pt-BR": "CRM Jurídico / Sistema de Advocacia",
+      "en": "CRM Jurídico / Advocacy System"
+    },
+    "subtitle": {
+      "pt-BR": "Gestão e Financeiro de Advocacia",
+      "en": "Advocacy Management & Finance"
+    },
+    "description": {
+      "pt-BR": "Plataforma para escritórios de advocacia com controle de clientes, gestão financeira detalhada de honorários, agenda de audiências e anexo de arquivos. Integrado à API do WhatsApp.",
+      "en": "A platform for law firms with client tracking, detailed financial management of fees, hearing schedules, and file attachments. Integrated with the WhatsApp API."
+    },
+    "image": "/crm_juridico_mockup.png",
+    "tags": ["TypeScript", "React", "Next.js", "Supabase", "SaaS"],
+    "icon": "scale",
+    "accent": "indigo",
+    "link": "https://sistema-advocacia-marcio.vercel.app/financeiro",
+    "category": "systems",
+    "source": "manual"
+  },
+  {
+    "id": "site-advogado",
+    "title": {
+      "pt-BR": "Site Advogado",
+      "en": "Lawyer Website"
+    },
+    "subtitle": {
+      "pt-BR": "Presença Digital Profissional",
+      "en": "Professional Digital Presence"
+    },
+    "description": {
+      "pt-BR": "Landing page de alta conversão e presença digital desenvolvida para escritório de advocacia, com design sob medida, layout responsivo, carregamento ultrarrápido e conformidade de acessibilidade.",
+      "en": "High-conversion landing page and digital presence engineered for a law firm, featuring custom-tailored design, responsive layout, ultra-fast loading times, and accessibility compliance."
+    },
+    "image": "/site_advogado_mockup.png",
+    "tags": ["React", "Vite", "Tailwind CSS", "SEO", "Performance"],
+    "icon": "globe",
+    "accent": "cyan",
+    "link": "https://www.marciolopesadv.com.br/",
+    "category": "sites",
+    "source": "manual"
+  },
+  {
+    "id": "site-estetica",
+    "title": {
+      "pt-BR": "Site Estética",
+      "en": "Aesthetic Clinic Website"
+    },
+    "subtitle": {
+      "pt-BR": "Landing Page Premium",
+      "en": "Premium Landing Page"
+    },
+    "description": {
+      "pt-BR": "Landing page de estética premium e moderna focada em conversão e agendamentos. Apresenta tratamentos corporais e faciais de forma visualmente atraente, design elegante e integração de contato direto.",
+      "en": "Modern and premium aesthetic clinic landing page focused on conversion and appointment scheduling. Showcases body and facial treatments in a visually stunning layout with clean contact integrations."
+    },
+    "image": "/site_estetica_mockup.png",
+    "tags": ["React", "Next.js", "Tailwind CSS", "Lighthouse", "UI/UX"],
+    "icon": "sparkles",
+    "accent": "purple",
+    "link": "https://landingpage-leticia.vercel.app",
+    "category": "sites",
+    "source": "manual"
+  },
+  {
+    "id": "arauco-turismo",
+    "title": {
+      "pt-BR": "Arauco Turismo",
+      "en": "Arauco Turismo"
+    },
+    "subtitle": {
+      "pt-BR": "Turismo para o Chile",
+      "en": "Chile Tourism Platform"
+    },
+    "description": {
+      "pt-BR": "Plataforma desenvolvida para a agência Arauco Turismo, facilitando a exploração e agendamento de pacotes e passeios turísticos para o Chile. Conta com um catálogo rico e design focado na experiência do usuário.",
+      "en": "Platform developed for the Arauco Turismo agency, making it easy to explore and book tour packages to Chile. Features a rich catalog and a user-experience focused design."
+    },
+    "image": "/arauco_turismo_mockup.png",
+    "tags": ["Next.js", "React", "Prisma", "Tailwind CSS", "MariaDB"],
+    "icon": "plane",
+    "accent": "emerald",
+    "link": "https://araucoturismo.com.br",
+    "category": "sites",
+    "source": "manual"
+  }
+]

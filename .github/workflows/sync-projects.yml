@@ -1,0 +1,125 @@
+name: Sync Portfolio Projects
+
+on:
+  # 1) Gatilho remoto via Muse / n8n / webhook (repository_dispatch)
+  repository_dispatch:
+    types: [new-project]
+
+  # 2) Gatilho manual pelo GitHub (celular ou navegador)
+  workflow_dispatch:
+    inputs:
+      title:
+        description: 'Nome do projeto'
+        required: true
+      subtitle:
+        description: 'Subtítulo curto (ex: Pipeline ETL & Power BI)'
+        required: true
+      description:
+        description: 'Descrição (problema -> solução -> resultado)'
+        required: true
+      tags:
+        description: 'Tags separadas por vírgula (ex: Python, SQL Server, Power BI)'
+        required: true
+      category:
+        description: 'Categoria'
+        type: choice
+        options: [data, systems, sites]
+        default: data
+      link:
+        description: 'Link do projeto ou post no LinkedIn (opcional)'
+        required: false
+      image:
+        description: 'URL ou caminho /mockup.png (opcional)'
+        required: false
+
+  # 3) Sincronização automática diária de repos com o tópico "portfolio"
+  schedule:
+    - cron: '0 11 * * *' # 08:00 America/Fortaleza (UTC-3)
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Build payload from dispatch event
+        id: payload
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          DISPATCH_PAYLOAD: ${{ toJSON(github.event.client_payload) }}
+          INPUT_TITLE: ${{ inputs.title }}
+          INPUT_SUBTITLE: ${{ inputs.subtitle }}
+          INPUT_DESCRIPTION: ${{ inputs.description }}
+          INPUT_TAGS: ${{ inputs.tags }}
+          INPUT_CATEGORY: ${{ inputs.category }}
+          INPUT_LINK: ${{ inputs.link }}
+          INPUT_IMAGE: ${{ inputs.image }}
+        run: |
+          node -e '
+            let payload = null;
+            if (process.env.EVENT_NAME === "repository_dispatch") {
+              payload = JSON.parse(process.env.DISPATCH_PAYLOAD || "{}");
+            } else if (process.env.EVENT_NAME === "workflow_dispatch" && process.env.INPUT_TITLE) {
+              payload = {
+                title: process.env.INPUT_TITLE,
+                subtitle: process.env.INPUT_SUBTITLE,
+                description: process.env.INPUT_DESCRIPTION,
+                tags: process.env.INPUT_TAGS,
+                category: process.env.INPUT_CATEGORY,
+                link: process.env.INPUT_LINK || null,
+                image: process.env.INPUT_IMAGE || null,
+                source: "workflow-dispatch"
+              };
+            }
+            if (payload) {
+              const fs = require("fs");
+              fs.appendFileSync(process.env.GITHUB_ENV, "PROJECT_PAYLOAD=" + JSON.stringify(payload) + "\n");
+            }
+          '
+
+      - name: Sync projects.json
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USER: brenocmlo
+          PORTFOLIO_TOPIC: portfolio
+        run: node scripts/sync-projects.mjs
+
+      - name: Check for changes
+        id: diff
+        run: |
+          if git diff --quiet src/data/projects.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Validate build
+        if: steps.diff.outputs.changed == 'true'
+        run: npm ci && npm run build
+
+      - name: Open Pull Request
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          BRANCH="auto/sync-projects-$(date +%Y%m%d-%H%M%S)"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add src/data/projects.json
+          git commit -m "feat(projects): sync new project automatically"
+          git push -u origin "$BRANCH"
+          gh pr create \
+            --title "feat(projects): novo projeto sincronizado automaticamente" \
+            --body "Pull Request gerado automaticamente pelo workflow de sincronização (Muse / GitHub Topics). Build validado com \`npm run build\`." \
+            --base main \
+            --head "$BRANCH"

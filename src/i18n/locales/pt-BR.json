@@ -48,13 +48,27 @@
     "title": "Experiência",
     "profissional": "Profissional",
     "present": "Presente",
+    "gogroup": {
+      "role": "Analista de Operações Comerciais Jr",
+      "company": "Gogroup Brasil",
+      "period": "Dez 2026 - Presente",
+      "bullet1": "Atuação na operação comercial B2B conectando dados, tecnologia e inteligência operacional para apoiar decisões de negócio.",
+      "bullet2": "Estruturação de indicadores, automação de rotinas comerciais e suporte analítico para ganho de eficiência e previsibilidade."
+    },
     "bnb": {
-      "role": "Estagiário em Análise e Engenharia de Dados",
-      "company": "Banco do Nordeste (BNB)",
-      "period": "Jan 2024 - Presente",
-      "bullet1": "Atuação com pipelines ETL (Extract, Transform, Load) utilizando SQL Server e RStudio para processamento analítico.",
-      "bullet2": "Desenvolvimento de scripts para automação de tratamento de bases de dados de grande escala.",
-      "bullet3": "Criação e manutenção de dashboards interativos em Power BI para acompanhamento de KPIs de desempenho institucionais."
+      "role": "Bolsista em Análise e Engenharia de Dados",
+      "company": "Banco do Nordeste do Brasil (BNB)",
+      "period": "Nov 2025 - Dez 2026",
+      "bullet1": "Construção e manutenção dos painéis de indicadores da RAS e da Infra-RAS no Power BI, transformando bases complexas em dashboards claros para decisão operacional.",
+      "bullet2": "Estruturação de pipelines ETL (Data Manager, SQL Server e RStudio) para o sistema de ofícios automatizado, garantindo padronização e rastreabilidade.",
+      "bullet3": "Escrita e otimização de consultas no SQL Server, integração entre fontes distintas e rotinas de saneamento de dados."
+    },
+    "obraminds": {
+      "role": "Engenheiro de Software",
+      "company": "Obraminds",
+      "period": "Jul 2026 - Nov 2026",
+      "bullet1": "Desenvolvimento do Sistema de Prestação de Contas em Next.js e TypeScript para a construção civil, trazendo visibilidade e agilidade ao fluxo financeiro de obras.",
+      "bullet2": "Criação de pipelines de automação inteligente com n8n e IA para comparação automatizada entre contratos finais e propostas comerciais, identificando divergências de valores, escopo, prazos e cláusulas críticas."
     },
     "freelancer": {
       "role": "Desenvolvedor Web Freelancer (Full-Stack)",
@@ -68,8 +82,8 @@
       "role": "Gerente de E-commerce",
       "company": "Operação Varejo / Digital",
       "period": "2020 - 2022",
-      "bullet1": "Administração integrada de fluxo operacional de ponta a ponta em plataformas de comércio eletrónico.",
-      "bullet2": "Controlo de inventários físicos e virtuais de forma sincronizada, minimizando ruturas.",
+      "bullet1": "Administração integrada de fluxo operacional de ponta a ponta em plataformas de comércio eletrônico.",
+      "bullet2": "Controle de inventários físicos e virtuais de forma sincronizada, minimizando rupturas.",
       "bullet3": "Gestão e análise de bases de dados transacionais para otimização de logística de envio e expedição."
     }
   },
@@ -95,7 +109,7 @@
     "somosfisio": {
       "title": "SomosFisio / VitareFisio",
       "subtitle": "SaaS para Clínicas de Fisioterapia",
-      "description": "Plataforma SaaS Full-Stack para administração de clínicas de fisioterapia. Contém fluxos completos de gestão clínica, agendamento de consultas semanais, prontuário eletrónico e acompanhamento visual do progresso de reabilitação dos pacientes."
+      "description": "Plataforma SaaS Full-Stack para administração de clínicas de fisioterapia. Contém fluxos completos de gestão clínica, agendamento de consultas semanais, prontuário eletrônico e acompanhamento visual do progresso de reabilitação dos pacientes."
     },
     "crmjuridico": {
       "title": "CRM Jurídico / Sistema de Advocacia",

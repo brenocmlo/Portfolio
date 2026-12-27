@@ -1,110 +1,99 @@
-import { useState } from 'react';
-import { Bot, Calendar, Scale, Sparkles, Globe, ArrowRight, Crown, Plane, Building2 } from 'lucide-react';
+import { useState, type ReactNode } from 'react';
+import { Bot, Calendar, Scale, Sparkles, Globe, ArrowRight, Crown, Plane, Building2, Database, Code2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 // @ts-ignore
 import MagicBento from './MagicBento';
+import projectsData from '../data/projects.json';
+
+type LocalizedText = string | { 'pt-BR': string; en: string };
+
+interface ProjectItem {
+  id: string;
+  title: LocalizedText;
+  subtitle: LocalizedText;
+  description: LocalizedText;
+  image: string | null;
+  tags: string[];
+  icon?: string;
+  accent?: string;
+  link: string | null;
+  category: 'sites' | 'systems' | 'data';
+  source?: string;
+}
+
+const ACCENT_STYLES: Record<string, { color: string; glowColor: string; iconColor: string }> = {
+  cyan: {
+    color: 'hover:border-accent-cyan/40 hover:shadow-[0_0_30px_rgba(6,182,212,0.15)]',
+    glowColor: '6, 182, 212',
+    iconColor: 'text-accent-cyan',
+  },
+  amber: {
+    color: 'hover:border-amber-400/40 hover:shadow-[0_0_30px_rgba(251,191,36,0.15)]',
+    glowColor: '251, 191, 36',
+    iconColor: 'text-amber-400',
+  },
+  purple: {
+    color: 'hover:border-accent-purple/40 hover:shadow-[0_0_30px_rgba(168,85,247,0.15)]',
+    glowColor: '168, 85, 247',
+    iconColor: 'text-accent-purple',
+  },
+  indigo: {
+    color: 'hover:border-accent-indigo/40 hover:shadow-[0_0_30px_rgba(99,102,241,0.15)]',
+    glowColor: '99, 102, 241',
+    iconColor: 'text-accent-indigo',
+  },
+  emerald: {
+    color: 'hover:border-emerald-400/40 hover:shadow-[0_0_30px_rgba(52,211,153,0.15)]',
+    glowColor: '52, 211, 153',
+    iconColor: 'text-emerald-400',
+  },
+};
+
+function renderIcon(name: string | undefined, className: string): ReactNode {
+  switch (name) {
+    case 'building': return <Building2 className={className} />;
+    case 'crown': return <Crown className={className} />;
+    case 'bot': return <Bot className={className} />;
+    case 'calendar': return <Calendar className={className} />;
+    case 'scale': return <Scale className={className} />;
+    case 'globe': return <Globe className={className} />;
+    case 'sparkles': return <Sparkles className={className} />;
+    case 'plane': return <Plane className={className} />;
+    case 'database': return <Database className={className} />;
+    default: return <Code2 className={className} />;
+  }
+}
+
+function pickLocalized(value: LocalizedText, isEn: boolean): string {
+  if (typeof value === 'string') return value;
+  return isEn ? (value.en || value['pt-BR']) : (value['pt-BR'] || value.en);
+}
 
 export default function Projects() {
-  const [activeFilter, setActiveFilter] = useState<'all' | 'sites' | 'systems'>('all');
-  const { t } = useTranslation();
+  const [activeFilter, setActiveFilter] = useState<'all' | 'sites' | 'systems' | 'data'>('all');
+  const { t, i18n } = useTranslation();
+  const isEn = i18n.language.startsWith('en');
 
-  const projects = [
-    {
-      title: t('projects.gcsistema.title'),
-      subtitle: t('projects.gcsistema.subtitle'),
-      description: t('projects.gcsistema.description'),
-      image: '/gc_sistema_mockup.png',
-      tags: ['Next.js 14', 'TypeScript', 'Supabase', 'n8n', 'IA'],
-      icon: <Building2 className="w-5 h-5 text-accent-cyan" />,
-      color: 'hover:border-accent-cyan/40 hover:shadow-[0_0_30px_rgba(6,182,212,0.15)]',
-      glowColor: '6, 182, 212',
-      link: 'https://gc-sistema-nine.vercel.app',
-      category: 'systems'
-    },
-    {
-      title: t('projects.listasvip.title'),
-      subtitle: t('projects.listasvip.subtitle'),
-      description: t('projects.listasvip.description'),
-      image: '/listas_vip_mockup.png',
-      tags: ['React', 'Node.js', 'Tailwind CSS', 'Full-Stack'],
-      icon: <Crown className="w-5 h-5 text-amber-400" />,
-      color: 'hover:border-amber-400/40 hover:shadow-[0_0_30px_rgba(251,191,36,0.15)]',
-      glowColor: '251, 191, 36',
-      link: 'https://listas-vip.vercel.app/',
-      category: 'systems'
-    },
-    {
-      title: t('projects.correai.title'),
-      subtitle: t('projects.correai.subtitle'),
-      description: t('projects.correai.description'),
-      image: '/correai_mockup.png',
-      tags: ['Next.js', 'Node.js', 'Ollama LLM', 'Tailwind CSS', 'AI'],
-      icon: <Bot className="w-5 h-5 text-accent-cyan" />,
-      color: 'hover:border-accent-cyan/40 hover:shadow-[0_0_30px_rgba(6,182,212,0.15)]',
-      glowColor: '6, 182, 212',
-      link: null,
-      category: 'systems'
-    },
-    {
-      title: t('projects.somosfisio.title'),
-      subtitle: t('projects.somosfisio.subtitle'),
-      description: t('projects.somosfisio.description'),
-      image: '/somosfisio_mockup.png',
-      tags: ['React', 'Node.js', 'PostgreSQL', 'Tailwind CSS', 'SaaS'],
-      icon: <Calendar className="w-5 h-5 text-accent-purple" />,
-      color: 'hover:border-accent-purple/40 hover:shadow-[0_0_30px_rgba(168,85,247,0.15)]',
-      glowColor: '168, 85, 247',
-      link: 'https://somosfisio.com.br',
-      category: 'systems'
-    },
-    {
-      title: t('projects.crmjuridico.title'),
-      subtitle: t('projects.crmjuridico.subtitle'),
-      description: t('projects.crmjuridico.description'),
-      image: '/crm_juridico_mockup.png',
-      tags: ['TypeScript', 'React', 'Next.js', 'Supabase', 'SaaS'],
-      icon: <Scale className="w-5 h-5 text-accent-indigo" />,
-      color: 'hover:border-accent-indigo/40 hover:shadow-[0_0_30px_rgba(99,102,241,0.15)]',
-      glowColor: '99, 102, 241',
-      link: 'https://sistema-advocacia-marcio.vercel.app/financeiro',
-      category: 'systems'
-    },
-    {
-      title: t('projects.siteadvogado.title'),
-      subtitle: t('projects.siteadvogado.subtitle'),
-      description: t('projects.siteadvogado.description'),
-      image: '/site_advogado_mockup.png',
-      tags: ['React', 'Vite', 'Tailwind CSS', 'SEO', 'Performance'],
-      icon: <Globe className="w-5 h-5 text-accent-cyan" />,
-      color: 'hover:border-accent-cyan/40 hover:shadow-[0_0_30px_rgba(6,182,212,0.15)]',
-      glowColor: '6, 182, 212',
-      link: 'https://www.marciolopesadv.com.br/',
-      category: 'sites'
-    },
-    {
-      title: t('projects.siteestetica.title'),
-      subtitle: t('projects.siteestetica.subtitle'),
-      description: t('projects.siteestetica.description'),
-      image: '/site_estetica_mockup.png',
-      tags: ['React', 'Next.js', 'Tailwind CSS', 'Lighthouse', 'UI/UX'],
-      icon: <Sparkles className="w-5 h-5 text-accent-purple" />,
-      color: 'hover:border-accent-purple/40 hover:shadow-[0_0_30px_rgba(168,85,247,0.15)]',
-      glowColor: '168, 85, 247',
-      link: 'https://landingpage-leticia.vercel.app',
-      category: 'sites'
-    },
-    {
-      title: t('projects.araucoturismo.title'),
-      subtitle: t('projects.araucoturismo.subtitle'),
-      description: t('projects.araucoturismo.description'),
-      image: '/arauco_turismo_mockup.png',
-      tags: ['Next.js', 'React', 'Prisma', 'Tailwind CSS', 'MariaDB'],
-      icon: <Plane className="w-5 h-5 text-emerald-400" />,
-      color: 'hover:border-emerald-400/40 hover:shadow-[0_0_30px_rgba(52,211,153,0.15)]',
-      glowColor: '52, 211, 153',
-      link: 'https://araucoturismo.com.br',
-      category: 'sites'
-    }
+  const projects = (projectsData as ProjectItem[]).map((item) => {
+    const accent = ACCENT_STYLES[item.accent || 'cyan'] || ACCENT_STYLES.cyan;
+    return {
+      ...item,
+      title: pickLocalized(item.title, isEn),
+      subtitle: pickLocalized(item.subtitle, isEn),
+      description: pickLocalized(item.description, isEn),
+      icon: renderIcon(item.icon, `w-5 h-5 ${accent.iconColor}`),
+      color: accent.color,
+      glowColor: accent.glowColor,
+    };
+  });
+
+  const hasDataProjects = projects.some((p) => p.category === 'data');
+
+  const filters = [
+    { id: 'all' as const, label: t('projects.filters.all') },
+    { id: 'systems' as const, label: t('projects.filters.systems') },
+    { id: 'sites' as const, label: t('projects.filters.sites') },
+    ...(hasDataProjects ? [{ id: 'data' as const, label: isEn ? 'Data & AI' : 'Dados & IA' }] : []),
   ];
 
   const filteredProjects = activeFilter === 'all'
@@ -113,12 +102,12 @@ export default function Projects() {
 
   return (
     <section id="projetos" className="py-24 relative overflow-hidden bg-bg-darker/40">
-      
+
       {/* Background Glow */}
       <div className="absolute top-[40%] left-1/2 transform -translate-x-1/2 w-[600px] h-[300px] rounded-full bg-accent-indigo/5 blur-[120px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
-        
+
         {/* Section Heading */}
         <div className="text-center mb-16">
           <h2 className="font-display font-extrabold text-3xl md:text-5xl text-white mb-4">
@@ -129,11 +118,7 @@ export default function Projects() {
 
         {/* Category Filters */}
         <div className="flex flex-wrap items-center justify-center gap-3 mb-16">
-          {([
-            { id: 'all', label: t('projects.filters.all') },
-            { id: 'sites', label: t('projects.filters.sites') },
-            { id: 'systems', label: t('projects.filters.systems') }
-          ] as const).map((filter) => (
+          {filters.map((filter) => (
             <button
               key={filter.id}
               onClick={() => setActiveFilter(filter.id)}
@@ -149,7 +134,7 @@ export default function Projects() {
         </div>
 
         {/* Projects Grid using MagicBento */}
-        <MagicBento 
+        <MagicBento
           cards={filteredProjects}
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
           enableTilt={true}
@@ -157,19 +142,20 @@ export default function Projects() {
           enableStars={true}
           enableBorderGlow={true}
           enableSpotlight={true}
-          // Remove global glowColor since cards have individual ones
           renderCardContent={(project: any) => (
             <div className={`flex flex-col h-full bg-[#111827]/40 rounded-3xl glass-panel border-white/5 transition-all duration-300 ${project.color.replace('hover:', '')}`}>
               {/* Card Image Container */}
-              <div className="relative overflow-hidden aspect-video border-b border-white/5">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-full object-cover transition-transform duration-500 ease-out hover:scale-[1.03]"
-                  loading="lazy"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-bg-darker via-bg-darker/20 to-transparent opacity-60" />
-              </div>
+              {project.image && (
+                <div className="relative overflow-hidden aspect-video border-b border-white/5">
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="w-full h-full object-cover transition-transform duration-500 ease-out hover:scale-[1.03]"
+                    loading="lazy"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-bg-darker via-bg-darker/20 to-transparent opacity-60" />
+                </div>
+              )}
 
               {/* Card Text Content */}
               <div className="p-8 flex flex-col flex-grow">
