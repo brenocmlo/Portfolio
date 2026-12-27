@@ -1,116 +1,176 @@
-import { motion } from 'framer-motion';
-import { ArrowDown, Mail, Sparkles } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Download, Languages, Mail } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-export default function Hero() {
-  const { t } = useTranslation();
+const SECTIONS = ['sobre', 'experiencia', 'projetos', 'agora', 'contato'] as const;
 
-  const handleScrollTo = (id: string) => {
-    const target = document.querySelector(id);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
+export default function Hero() {
+  const { t, i18n } = useTranslation();
+  const [activeSection, setActiveSection] = useState<string>('sobre');
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]?.target?.id) {
+          setActiveSection(visible[0].target.id);
+        }
+      },
+      { rootMargin: '-20% 0px -55% 0px', threshold: [0.1, 0.4] }
+    );
+
+    SECTIONS.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, []);
+
+  const isEn = i18n.language.startsWith('en');
+  const toggleLanguage = () => i18n.changeLanguage(isEn ? 'pt-BR' : 'en');
+  const cvPath = isEn ? '/Curriculo_Breno_Tabosa_EN.pdf' : '/Curriculo_Breno_Tabosa.pdf';
+  const cvDownloadName = isEn ? 'Breno_Tabosa_CV_EN.pdf' : 'Curriculo_Breno_Tabosa.pdf';
+
+  const navItems = [
+    { id: 'sobre', label: t('header.about') },
+    { id: 'experiencia', label: t('header.experience') },
+    { id: 'projetos', label: t('header.projects') },
+    { id: 'agora', label: t('header.now') },
+    { id: 'contato', label: t('header.contact') },
+  ];
 
   return (
-    <section
+    <aside
       id="inicio"
-      className="relative min-h-screen flex items-center justify-center pt-24 overflow-hidden"
+      className="lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-[40%] lg:max-w-[430px] lg:flex-col lg:justify-between lg:py-20 pt-8 pb-6"
     >
-      {/* Background Grid Accent */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(99,102,241,0.12),rgba(255,255,255,0))]" />
-      
-      {/* Dynamic Glowing Ambient Blobs */}
-      <div className="absolute top-[20%] left-[10%] w-[350px] h-[350px] rounded-full bg-accent-cyan/10 blur-[100px] animate-pulse-glow" />
-      <div className="absolute bottom-[20%] right-[10%] w-[400px] h-[400px] rounded-full bg-accent-purple/10 blur-[120px] animate-pulse-glow" style={{ animationDelay: '-5s' }} />
+      <div>
+        <h1 className="font-display font-extrabold text-[clamp(2.25rem,4vw,3.1rem)] leading-[1.06] tracking-[-0.025em] text-white">
+          Breno Tabosa
+        </h1>
 
-      <div className="max-w-5xl mx-auto px-6 md:px-12 text-center z-10">
-        {/* Top badge */}
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass-panel border-white/10 text-xs font-semibold text-accent-cyan mb-8 uppercase tracking-wider shadow-sm"
-        >
-          <Sparkles className="w-4 h-4 animate-pulse text-accent-cyan" />
-          <span>{t('hero.available')}</span>
-        </motion.div>
+        <p className="mt-2.5 text-base font-semibold text-accent-teal">
+          {t('hero.role')}
+        </p>
 
-        {/* Big Name Title */}
-        <motion.h1
-          initial={{ opacity: 0, y: 25 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.15 }}
-          className="font-display font-extrabold text-5xl md:text-7xl lg:text-8xl tracking-tight text-white mb-6"
-        >
-          Breno <span className="bg-clip-text text-transparent bg-gradient-to-r from-accent-cyan via-accent-indigo to-accent-purple glow-text-cyan">Tabosa</span>
-        </motion.h1>
+        <p className="mt-1 text-sm text-slate-400">
+          {t('hero.currentCompany')}
+        </p>
 
-        {/* Dynamic / Elegant Subtitle */}
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className="text-lg md:text-2xl font-semibold text-slate-300 font-sans tracking-wide mb-6 uppercase"
-        >
-          {t('hero.rolePart1')} <span className="text-accent-cyan">&</span> {t('hero.rolePart2')}
-        </motion.h2>
+        <p className="mt-5 text-[15px] leading-relaxed text-slate-300 max-w-md">
+          {t('hero.pitchPrefix')}
+          <strong className="font-semibold text-white">{t('hero.pitchHighlight1')}</strong>
+          {t('hero.pitchMiddle')}
+          <strong className="font-semibold text-white">{t('hero.pitchHighlight2')}</strong>
+          {t('hero.pitchSuffix')}
+        </p>
 
-        {/* Description Pitch */}
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.45 }}
-          className="text-base md:text-lg text-slate-400 font-normal max-w-2xl mx-auto mb-10 leading-relaxed"
-        >
-          {t('hero.description')}
-        </motion.p>
+        {/* Data-signature bar: compact visual breakdown of work focus */}
+        <div className="mt-6 max-w-sm">
+          <div className="flex items-center justify-between text-[11px] font-mono text-slate-400 mb-1.5">
+            <span>{t('hero.dataSignalLabel')}</span>
+            <span className="text-slate-500">40 · 40 · 20</span>
+          </div>
+          <div className="flex h-1.5 w-full overflow-hidden rounded-full bg-slate-800/90 gap-0.5">
+            <div className="w-[40%] bg-teal-400 rounded-l-full" title={t('hero.dataSignalWeb')} />
+            <div className="w-[40%] bg-sky-400" title={t('hero.dataSignalData')} />
+            <div className="w-[20%] bg-amber-400 rounded-r-full" title={t('hero.dataSignalAi')} />
+          </div>
+          <div className="mt-2 flex items-center gap-4 text-[11px] font-mono text-slate-400">
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-teal-400" />
+              {t('hero.dataSignalWeb')}
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-sky-400" />
+              {t('hero.dataSignalData')}
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-amber-400" />
+              {t('hero.dataSignalAi')}
+            </span>
+          </div>
+        </div>
 
-        {/* CTA Buttons */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.6 }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12"
-        >
-          <button
-            onClick={() => handleScrollTo('#projetos')}
-            className="w-full sm:w-auto px-8 py-4 rounded-xl font-bold text-sm uppercase tracking-wider text-white bg-gradient-to-r from-accent-cyan to-accent-indigo shadow-[0_4px_20px_rgba(6,182,212,0.3)] hover:shadow-[0_4px_25px_rgba(6,182,212,0.45)] hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 cursor-pointer"
+        {/* Mobile/Tablet Quick CTAs */}
+        <div className="mt-6 flex flex-wrap items-center gap-3 lg:hidden">
+          <a
+            href="#projetos"
+            className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-lg text-sm font-semibold text-bg-dark bg-accent-teal hover:bg-teal-300 transition-colors"
           >
             {t('hero.viewProjects')}
-          </button>
-          
-          <button
-            onClick={() => handleScrollTo('#contato')}
-            className="w-full sm:w-auto px-8 py-4 rounded-xl font-bold text-sm uppercase tracking-wider text-slate-300 border border-white/10 glass-panel hover:bg-white/5 hover:border-white/20 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 cursor-pointer"
+          </a>
+          <a
+            href={cvPath}
+            download={cvDownloadName}
+            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-lg text-sm font-medium text-slate-200 border border-slate-700 hover:border-slate-500 transition-colors"
           >
-            {t('hero.contact')}
-          </button>
-        </motion.div>
+            <Download className="w-4 h-4 text-accent-teal" />
+            {t('header.downloadCv')}
+          </a>
+        </div>
 
-        {/* Social Icons Hero Quick Links */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.75 }}
-          className="flex items-center justify-center gap-3 text-slate-400"
-        >
+        {/* Desktop Vertical Navigation (Brittany-style active indicator) */}
+        <nav aria-label="Navegação principal" className="hidden lg:block mt-10">
+          <ul className="space-y-1">
+            {navItems.map((item) => {
+              const isActive = activeSection === item.id;
+              return (
+                <li key={item.id}>
+                  <a
+                    href={`#${item.id}`}
+                    className={`group flex items-center py-2 text-xs font-mono uppercase tracking-[0.14em] transition-colors ${
+                      isActive ? 'text-white font-medium' : 'text-slate-400 hover:text-slate-200'
+                    }`}
+                  >
+                    <span
+                      className={`mr-3 h-px transition-all duration-200 ${
+                        isActive
+                          ? 'w-10 bg-accent-teal'
+                          : 'w-5 bg-slate-700 group-hover:w-8 group-hover:bg-slate-400'
+                      }`}
+                    />
+                    {item.label}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+      </div>
+
+      {/* Bottom utilities: Desktop lang/CV + Social icons (>= 44px) */}
+      <div className="mt-6 lg:mt-8 space-y-4">
+        <div className="hidden lg:flex items-center gap-2.5">
+          <a
+            href={cvPath}
+            download={cvDownloadName}
+            className="inline-flex items-center justify-center gap-2 min-h-[40px] px-4 rounded-lg text-xs font-semibold text-bg-dark bg-accent-teal hover:bg-teal-300 transition-colors"
+          >
+            <Download className="w-3.5 h-3.5" />
+            {t('header.downloadCv')}
+          </a>
+          <button
+            onClick={toggleLanguage}
+            className="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3 rounded-lg text-xs font-mono text-slate-300 border border-slate-800 hover:border-slate-600 hover:text-white transition-colors cursor-pointer"
+            aria-label="Alternar idioma"
+          >
+            <Languages className="w-3.5 h-3.5 text-accent-teal" />
+            <span>{isEn ? 'EN' : 'PT'}</span>
+          </button>
+        </div>
+
+        <div className="flex items-center gap-1 -ml-2.5 text-slate-400">
           <a
             href="https://github.com/brenocmlo"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-xl hover:bg-white/5 hover:text-accent-cyan hover:scale-105 transition-all"
+            className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-lg hover:bg-slate-800/70 hover:text-white transition-colors"
             aria-label="GitHub Profile"
           >
-            <svg
-              className="w-5 h-5"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
+            <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
               <path d="M9 18c-4.51 2-5-2-7-2" />
             </svg>
@@ -119,18 +179,10 @@ export default function Hero() {
             href="https://www.linkedin.com/in/breno-camelo"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-xl hover:bg-white/5 hover:text-accent-cyan hover:scale-105 transition-all"
+            className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-lg hover:bg-slate-800/70 hover:text-white transition-colors"
             aria-label="LinkedIn Profile"
           >
-            <svg
-              className="w-5 h-5"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
+            <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
               <rect width="4" height="12" x="2" y="9" />
               <circle cx="4" cy="4" r="2" />
@@ -138,27 +190,13 @@ export default function Hero() {
           </a>
           <a
             href="mailto:brenocmesquita@gmail.com"
-            className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-xl hover:bg-white/5 hover:text-accent-cyan hover:scale-105 transition-all"
+            className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-lg hover:bg-slate-800/70 hover:text-white transition-colors"
             aria-label="Email Breno"
           >
             <Mail className="w-5 h-5" />
           </a>
-        </motion.div>
-
-        {/* Scroll Indicator */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 0.9 }}
-          className="absolute bottom-10 left-1/2 transform -translate-x-1/2 cursor-pointer flex flex-col items-center gap-1 group"
-          onClick={() => handleScrollTo('#sobre')}
-        >
-          <span className="text-xs uppercase tracking-widest text-slate-500 group-hover:text-slate-300 transition-colors">
-            {t('hero.scroll')}
-          </span>
-          <ArrowDown className="w-4 h-4 text-slate-500 group-hover:text-accent-cyan group-hover:translate-y-1 transition-all duration-300 animate-bounce" />
-        </motion.div>
+        </div>
       </div>
-    </section>
+    </aside>
   );
 }

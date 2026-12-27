@@ -1,5 +1,3 @@
-import { motion } from 'framer-motion';
-import { Briefcase, Calendar, CheckCircle2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 export default function Experience() {
@@ -10,121 +8,85 @@ export default function Experience() {
       role: t('experience.gogroup.role'),
       company: t('experience.gogroup.company'),
       period: t('experience.gogroup.period'),
-      description: [
-        t('experience.gogroup.bullet1'),
-        t('experience.gogroup.bullet2')
-      ],
-      skills: ['Operações Comerciais B2B', t('about.skills.dataModeling'), 'BI & KPIs', t('about.skills.automation')]
+      bullets: [t('experience.gogroup.bullet1'), t('experience.gogroup.bullet2')],
+      skills: ['B2B', 'Dados & KPIs', t('about.skills.automation')],
     },
     {
       role: t('experience.bnb.role'),
       company: t('experience.bnb.company'),
       period: t('experience.bnb.period'),
-      description: [
+      bullets: [
         t('experience.bnb.bullet1'),
         t('experience.bnb.bullet2'),
-        t('experience.bnb.bullet3')
+        t('experience.bnb.bullet3'),
       ],
-      skills: ['Power BI', 'SQL Server', 'RStudio', 'Data Manager', t('about.skills.etl')]
+      skills: ['Power BI', 'SQL Server', 'RStudio', 'Data Manager', 'ETL'],
     },
     {
       role: t('experience.obraminds.role'),
       company: t('experience.obraminds.company'),
       period: t('experience.obraminds.period'),
-      description: [
-        t('experience.obraminds.bullet1'),
-        t('experience.obraminds.bullet2')
-      ],
-      skills: ['Next.js', 'TypeScript', 'n8n', 'IA Aplicada', t('about.skills.automation')]
+      bullets: [t('experience.obraminds.bullet1'), t('experience.obraminds.bullet2')],
+      skills: ['Next.js', 'TypeScript', 'n8n', 'IA Aplicada'],
     },
     {
       role: t('experience.freelancer.role'),
       company: t('experience.freelancer.company'),
       period: t('experience.freelancer.period'),
-      description: [
-        t('experience.freelancer.bullet1'),
-        t('experience.freelancer.bullet2'),
-        t('experience.freelancer.bullet3')
-      ],
-      skills: ['Next.js', 'React', 'Node.js', 'Tailwind CSS', 'Supabase', 'SEO / Web Performance']
-    }
+      bullets: [t('experience.freelancer.bullet1'), t('experience.freelancer.bullet2')],
+      skills: ['React', 'Next.js', 'Node.js', 'Supabase', 'Ollama'],
+    },
   ];
 
   return (
-    <section id="experiencia" className="py-24 relative overflow-hidden bg-bg-dark">
-      <div className="max-w-5xl mx-auto px-6 md:px-12 relative z-10">
-        
-        {/* Section Heading */}
-        <div className="text-center mb-16">
-          <h2 className="font-display font-extrabold text-3xl md:text-5xl text-white mb-4">
-            {t('experience.title')} <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent-cyan to-accent-indigo">{t('experience.profissional')}</span>
-          </h2>
-          <div className="w-12 h-1.5 bg-accent-cyan mx-auto rounded-full" />
-        </div>
+    <section id="experiencia" aria-label={t('experience.title')} className="space-y-8">
+      <h2 className="font-display font-bold text-2xl text-white tracking-tight">
+        {t('experience.title')}
+      </h2>
 
-        {/* Timeline Layout */}
-        <div className="relative border-l border-slate-800 ml-4 md:ml-8 pl-8 md:pl-12 py-4 space-y-12">
-          
-          {experiences.map((exp, index) => (
-            <motion.div
-              key={exp.role + exp.company}
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: '-100px' }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-              className="relative group"
-            >
-              {/* Timeline dot */}
-              <div className="absolute left-[-48px] md:left-[-64px] top-1.5 w-8 h-8 rounded-full bg-bg-dark border border-slate-800 flex items-center justify-center group-hover:border-accent-cyan transition-colors duration-300 shadow-[0_0_15px_rgba(0,0,0,0.5)]">
-                <Briefcase className="w-4 h-4 text-slate-500 group-hover:text-accent-cyan transition-colors" />
+      <ol className="space-y-10">
+        {experiences.map((exp) => (
+          <li
+            key={exp.company + exp.role}
+            className="group grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-5 pb-8 border-b border-slate-800/70 last:border-b-0 last:pb-0"
+          >
+            <div className="sm:col-span-3 pt-0.5 text-xs font-mono text-slate-400 uppercase tracking-wide">
+              {exp.period}
+            </div>
+
+            <div className="sm:col-span-9 space-y-3">
+              <div>
+                <h3 className="font-display font-semibold text-lg text-white leading-snug">
+                  {exp.role}
+                </h3>
+                <p className="text-sm font-medium text-accent-teal mt-0.5">
+                  {exp.company}
+                </p>
               </div>
 
-              {/* Card content */}
-              <div className="p-6 md:p-8 rounded-2xl glass-panel border-white/5 hover:border-white/10 transition-all duration-300 shadow-[0_4px_30px_rgba(0,0,0,0.2)] bg-gradient-to-tr hover:from-white/[0.02] hover:to-transparent">
-                {/* Header info */}
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-6">
-                  <div>
-                    <h3 className="text-xl font-bold text-white font-display group-hover:text-accent-cyan transition-colors">
-                      {exp.role}
-                    </h3>
-                    <span className="text-sm font-semibold text-slate-400">
-                      {exp.company}
-                    </span>
-                  </div>
-                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent-cyan bg-accent-cyan/10 px-3 py-1 rounded-full border border-accent-cyan/10 w-fit shrink-0">
-                    <Calendar className="w-3.5 h-3.5" />
-                    {exp.period}
+              <ul className="space-y-2 text-[14.5px] leading-relaxed text-slate-300">
+                {exp.bullets.map((bullet, idx) => (
+                  <li key={idx} className="flex gap-2.5">
+                    <span className="text-slate-500 select-none">–</span>
+                    <span>{bullet}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="flex flex-wrap gap-1.5 pt-1">
+                {exp.skills.map((skill) => (
+                  <span
+                    key={skill}
+                    className="px-2.5 py-0.5 rounded-full text-xs font-mono text-teal-200/90 bg-teal-400/10"
+                  >
+                    {skill}
                   </span>
-                </div>
-
-                {/* Bullets */}
-                <ul className="space-y-3 mb-6">
-                  {exp.description.map((bullet, i) => (
-                    <li key={i} className="flex items-start gap-3 text-slate-350 text-sm md:text-base leading-relaxed">
-                      <CheckCircle2 className="w-4.5 h-4.5 text-accent-indigo shrink-0 mt-0.5" />
-                      <span>{bullet}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                {/* Tech tags used in this role */}
-                <div className="flex flex-wrap gap-2 pt-2 border-t border-white/5">
-                  {exp.skills.map((skill) => (
-                    <span
-                      key={skill}
-                      className="px-2.5 py-0.5 rounded-lg text-xs font-medium text-slate-400 bg-white/5 border border-white/5"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
+                ))}
               </div>
-            </motion.div>
-          ))}
-          
-        </div>
-
-      </div>
+            </div>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }

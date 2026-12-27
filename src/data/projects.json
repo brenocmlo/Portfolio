@@ -1,5 +1,85 @@
 [
   {
+    "id": "etl-oficios-ras",
+    "title": {
+      "pt-BR": "Pipelines ETL & Painéis RAS / Infra-RAS",
+      "en": "ETL Pipelines & RAS / Infra-RAS Dashboards"
+    },
+    "subtitle": {
+      "pt-BR": "Engenharia de Dados & BI",
+      "en": "Data Engineering & BI"
+    },
+    "impact": {
+      "pt-BR": "Fluxo 100% rastreável · SQL Server + RStudio + Power BI",
+      "en": "End-to-end traceability · SQL Server + RStudio + Power BI"
+    },
+    "description": {
+      "pt-BR": "Rotinas manuais de geração de ofícios e bases operacionais dispersas travavam a análise diária. Estruturei pipelines ETL (Data Manager, SQL Server e RStudio) e painéis de indicadores em Power BI para consolidar dados limpos e automatizar entregas.",
+      "en": "Manual official-letter workflows and scattered operational databases slowed daily reporting. I built ETL pipelines (Data Manager, SQL Server, RStudio) and Power BI dashboards to standardize data cleansing and automate reporting."
+    },
+    "caseStudy": {
+      "pt-BR": {
+        "problem": "Geração de ofícios e acompanhamento de indicadores dependiam de extrações manuais repetitivas em múltiplas bases.",
+        "architecture": ["Extração & otimização SQL Server", "Tratamento e regras de negócio no Data Manager & RStudio", "Consolidação automatizada de ofícios + painéis Power BI"],
+        "outcome": "Dados saneados, ofícios padronizados com rastreabilidade completa e painéis confiáveis para decisão operacional. (Estudo de arquitetura — sem dados internos.)"
+      },
+      "en": {
+        "problem": "Official-letter generation and KPI monitoring relied on repetitive manual extractions across multiple databases.",
+        "architecture": ["SQL Server extraction & query tuning", "Business-rule cleansing via Data Manager & RStudio", "Automated document output + Power BI executive dashboards"],
+        "outcome": "Clean, consistent datasets, standardized traceable outputs, and reliable operational dashboards. (Architecture overview — no internal data.)"
+      }
+    },
+    "image": null,
+    "visualType": "etl-pipeline",
+    "tags": ["SQL Server", "RStudio", "Data Manager", "Power BI", "ETL"],
+    "icon": "database",
+    "accent": "emerald",
+    "link": null,
+    "category": "data",
+    "featured": true,
+    "source": "manual"
+  },
+  {
+    "id": "automacao-contratos-ia",
+    "title": {
+      "pt-BR": "Auditoria de Contratos vs. Propostas com IA",
+      "en": "AI Contract vs. Proposal Auditor"
+    },
+    "subtitle": {
+      "pt-BR": "Automação n8n & IA Aplicada",
+      "en": "n8n Automation & Applied AI"
+    },
+    "impact": {
+      "pt-BR": "Conferência autônoma de valores, escopo e cláusulas",
+      "en": "Autonomous validation of pricing, scope & critical clauses"
+    },
+    "description": {
+      "pt-BR": "A revisão manual entre propostas comerciais e contratos finais na construção civil gerava risco financeiro e retrabalho. Criei um pipeline em n8n integrado a LLMs que compara documentos e aponta divergências antes da assinatura.",
+      "en": "Manual review between commercial proposals and final construction contracts created financial risk and rework. I built an n8n + LLM pipeline that compares documents and flags discrepancies before signing."
+    },
+    "caseStudy": {
+      "pt-BR": {
+        "problem": "Divergências sutis de preço, prazo ou escopo entre proposta aprovada e contrato final passavam despercebidas na revisão manual.",
+        "architecture": ["Ingestão de PDFs (proposta + contrato) via n8n", "Extração estruturada e comparação semântica com LLM", "Relatório automático de divergências por severidade"],
+        "outcome": "Mitigação de risco contratual e ganho expressivo de velocidade na governança comercial."
+      },
+      "en": {
+        "problem": "Subtle pricing, deadline, or scope mismatches between approved proposals and final contracts slipped past manual review.",
+        "architecture": ["PDF ingestion (proposal + contract) via n8n", "Structured extraction & semantic comparison with LLM", "Automated discrepancy report ranked by severity"],
+        "outcome": "Lower contractual risk and faster commercial governance before formalization."
+      }
+    },
+    "image": null,
+    "visualType": "ai-workflow",
+    "tags": ["n8n", "LLMs", "TypeScript", "Next.js", "Automação"],
+    "icon": "bot",
+    "accent": "amber",
+    "link": null,
+    "category": "data",
+    "featured": true,
+    "source": "manual"
+  },
+  {
     "id": "gc-sistema",
     "title": {
       "pt-BR": "GC Sistema",
@@ -9,60 +89,21 @@
       "pt-BR": "Gestão de Contratos de Obras",
       "en": "Construction Contract Management"
     },
+    "impact": {
+      "pt-BR": "Orçamentos, medições, financeiro + IA via Telegram/Gemini",
+      "en": "Quotes, measurements, billing + Telegram/Gemini AI"
+    },
     "description": {
-      "pt-BR": "Sistema web completo para gestão de contratos e execução de obras de esquadrias e vidros. Centraliza orçamentos, contratos, medições, financeiro e automação com IA via Telegram e Gemini para extração estruturada de documentos.",
-      "en": "Full-stack web platform for managing glass and frame construction contracts. Centralizes proposals, on-site execution, measurements, billing, and AI automation via Telegram and Gemini for structured document extraction."
+      "pt-BR": "Obras de esquadrias e vidros sofriam com planilhas soltas entre orçamento, medição e financeiro. Desenvolvi um sistema web completo em Next.js e Supabase com extração automática de documentos via Telegram, n8n e Gemini.",
+      "en": "Glass and frame construction teams struggled with scattered spreadsheets across quotes, site measurements, and billing. Built a Next.js + Supabase platform with automated document extraction via Telegram, n8n, and Gemini."
     },
     "image": "/gc_sistema_mockup.png",
-    "tags": ["Next.js 14", "TypeScript", "Supabase", "n8n", "IA"],
+    "tags": ["Next.js", "TypeScript", "Supabase", "n8n", "Gemini"],
     "icon": "building",
     "accent": "cyan",
     "link": "https://gc-sistema-nine.vercel.app",
     "category": "systems",
-    "source": "manual"
-  },
-  {
-    "id": "listas-vip",
-    "title": {
-      "pt-BR": "Sistema de Listas VIPs",
-      "en": "VIP Lists System"
-    },
-    "subtitle": {
-      "pt-BR": "Gestão de Eventos e Baladas",
-      "en": "Events & Nightclubs Management"
-    },
-    "description": {
-      "pt-BR": "Aplicação Full-Stack para modernizar a gestão de listas de convidados. Oferece uma experiência sem atritos para o cliente garantir seu nome, e métricas centralizadas com ferramentas de portaria em tempo real para os produtores.",
-      "en": "Full-Stack application to modernize guest list management. Offers a frictionless experience for clients to secure their spots, and centralized metrics with real-time door management tools for event producers."
-    },
-    "image": "/listas_vip_mockup.png",
-    "tags": ["React", "Node.js", "Tailwind CSS", "Full-Stack"],
-    "icon": "crown",
-    "accent": "amber",
-    "link": "https://listas-vip.vercel.app/",
-    "category": "systems",
-    "source": "manual"
-  },
-  {
-    "id": "correai",
-    "title": {
-      "pt-BR": "CorreAI (CRM com IA)",
-      "en": "CorreAI (CRM with AI)"
-    },
-    "subtitle": {
-      "pt-BR": "CRM para Corretores de Imóveis",
-      "en": "CRM for Real Estate Agents"
-    },
-    "description": {
-      "pt-BR": "Plataforma inteligente de gestão de leads imobiliários que integra chatbots conversacionais baseados em LLMs locais (Ollama) para qualificação automática e um motor inteligente para recomendação de imóveis personalizados.",
-      "en": "An intelligent real estate lead management platform that integrates conversational chatbots based on local LLMs (Ollama) for automatic qualification and a smart engine for personalized property recommendations."
-    },
-    "image": "/correai_mockup.png",
-    "tags": ["Next.js", "Node.js", "Ollama LLM", "Tailwind CSS", "AI"],
-    "icon": "bot",
-    "accent": "cyan",
-    "link": null,
-    "category": "systems",
+    "featured": true,
     "source": "manual"
   },
   {
@@ -75,9 +116,13 @@
       "pt-BR": "SaaS para Clínicas de Fisioterapia",
       "en": "SaaS for Physiotherapy Clinics"
     },
+    "impact": {
+      "pt-BR": "Agenda semanal, prontuário eletrônico + Google Calendar & WhatsApp",
+      "en": "Scheduling, electronic records + Google Calendar & WhatsApp"
+    },
     "description": {
-      "pt-BR": "Plataforma SaaS Full-Stack para administração de clínicas de fisioterapia. Contém fluxos completos de gestão clínica, agendamento de consultas semanais, prontuário eletrônico e acompanhamento visual do progresso de reabilitação dos pacientes.",
-      "en": "A Full-Stack SaaS platform for physiotherapy clinic administration. Features complete clinical management workflows, weekly appointment scheduling, electronic medical records, and visual patient rehabilitation progress tracking."
+      "pt-BR": "Clínicas perdiam tempo conciliando agendas, evoluções e cobranças em ferramentas separadas. Criei um SaaS Full-Stack com prontuário eletrônico, evolução visual de pacientes e integrações com Google Calendar e WhatsApp.",
+      "en": "Clinics wasted time juggling schedules, patient progress, and billing across separate tools. Built a Full-Stack SaaS with electronic medical records, visual rehab tracking, and Google Calendar + WhatsApp integrations."
     },
     "image": "/somosfisio_mockup.png",
     "tags": ["React", "Node.js", "PostgreSQL", "Tailwind CSS", "SaaS"],
@@ -85,72 +130,88 @@
     "accent": "purple",
     "link": "https://somosfisio.com.br",
     "category": "systems",
+    "featured": true,
+    "source": "manual"
+  },
+  {
+    "id": "correai",
+    "title": {
+      "pt-BR": "CorreAI (CRM com IA)",
+      "en": "CorreAI (AI Real Estate CRM)"
+    },
+    "subtitle": {
+      "pt-BR": "CRM para Corretores de Imóveis",
+      "en": "CRM for Real Estate Agents"
+    },
+    "impact": {
+      "pt-BR": "Qualificação automática de leads com LLMs locais (Ollama)",
+      "en": "Automated lead qualification with local LLMs (Ollama)"
+    },
+    "description": {
+      "pt-BR": "Corretores demoravam para triar leads e cruzar perfil com carteira de imóveis. Arquitetei um CRM com chatbots rodando LLMs locais via Ollama para qualificação automática e recomendação personalizada.",
+      "en": "Real estate agents struggled to qualify leads and match them to inventory fast enough. Built an AI CRM using local Ollama LLMs for automated lead qualification and personalized property matching."
+    },
+    "image": "/correai_mockup.png",
+    "tags": ["Next.js", "Node.js", "Ollama", "Tailwind CSS", "IA"],
+    "icon": "bot",
+    "accent": "cyan",
+    "link": null,
+    "category": "systems",
+    "featured": false,
     "source": "manual"
   },
   {
     "id": "crm-juridico",
     "title": {
-      "pt-BR": "CRM Jurídico / Sistema de Advocacia",
-      "en": "CRM Jurídico / Advocacy System"
+      "pt-BR": "CRM Jurídico",
+      "en": "Legal CRM & Finance"
     },
     "subtitle": {
-      "pt-BR": "Gestão e Financeiro de Advocacia",
-      "en": "Advocacy Management & Finance"
+      "pt-BR": "Gestão e Financeiro para Advocacia",
+      "en": "Law Firm Operations & Billing"
+    },
+    "impact": {
+      "pt-BR": "Controle de honorários, audiências, anexos + API WhatsApp",
+      "en": "Fee tracking, hearing schedule, attachments + WhatsApp API"
     },
     "description": {
-      "pt-BR": "Plataforma para escritórios de advocacia com controle de clientes, gestão financeira detalhada de honorários, agenda de audiências e anexo de arquivos. Integrado à API do WhatsApp.",
-      "en": "A platform for law firms with client tracking, detailed financial management of fees, hearing schedules, and file attachments. Integrated with the WhatsApp API."
+      "pt-BR": "Plataforma para escritórios de advocacia centralizando clientes, fluxo financeiro de honorários, agenda de audiências, documentos anexados e comunicação via WhatsApp.",
+      "en": "Operations platform for law firms centralizing clients, legal fee tracking, hearing schedules, file attachments, and WhatsApp communication."
     },
     "image": "/crm_juridico_mockup.png",
-    "tags": ["TypeScript", "React", "Next.js", "Supabase", "SaaS"],
+    "tags": ["TypeScript", "Next.js", "Supabase", "WhatsApp API"],
     "icon": "scale",
     "accent": "indigo",
     "link": "https://sistema-advocacia-marcio.vercel.app/financeiro",
     "category": "systems",
+    "featured": false,
     "source": "manual"
   },
   {
-    "id": "site-advogado",
+    "id": "listas-vip",
     "title": {
-      "pt-BR": "Site Advogado",
-      "en": "Lawyer Website"
+      "pt-BR": "Sistema de Listas VIPs",
+      "en": "VIP Lists System"
     },
     "subtitle": {
-      "pt-BR": "Presença Digital Profissional",
-      "en": "Professional Digital Presence"
+      "pt-BR": "Gestão de Eventos e Portaria",
+      "en": "Events & Live Check-in"
+    },
+    "impact": {
+      "pt-BR": "Check-in em tempo real e métricas centralizadas para produtores",
+      "en": "Real-time door check-in & live event metrics"
     },
     "description": {
-      "pt-BR": "Landing page de alta conversão e presença digital desenvolvida para escritório de advocacia, com design sob medida, layout responsivo, carregamento ultrarrápido e conformidade de acessibilidade.",
-      "en": "High-conversion landing page and digital presence engineered for a law firm, featuring custom-tailored design, responsive layout, ultra-fast loading times, and accessibility compliance."
+      "pt-BR": "Aplicação Full-Stack para eliminar listas em papel na portaria de eventos, com cadastro rápido para convidados e painel em tempo real de check-in para produtores.",
+      "en": "Full-Stack web app replacing paper guest lists at events with frictionless guest signup and real-time door check-in metrics for promoters."
     },
-    "image": "/site_advogado_mockup.png",
-    "tags": ["React", "Vite", "Tailwind CSS", "SEO", "Performance"],
-    "icon": "globe",
-    "accent": "cyan",
-    "link": "https://www.marciolopesadv.com.br/",
-    "category": "sites",
-    "source": "manual"
-  },
-  {
-    "id": "site-estetica",
-    "title": {
-      "pt-BR": "Site Estética",
-      "en": "Aesthetic Clinic Website"
-    },
-    "subtitle": {
-      "pt-BR": "Landing Page Premium",
-      "en": "Premium Landing Page"
-    },
-    "description": {
-      "pt-BR": "Landing page de estética premium e moderna focada em conversão e agendamentos. Apresenta tratamentos corporais e faciais de forma visualmente atraente, design elegante e integração de contato direto.",
-      "en": "Modern and premium aesthetic clinic landing page focused on conversion and appointment scheduling. Showcases body and facial treatments in a visually stunning layout with clean contact integrations."
-    },
-    "image": "/site_estetica_mockup.png",
-    "tags": ["React", "Next.js", "Tailwind CSS", "Lighthouse", "UI/UX"],
-    "icon": "sparkles",
-    "accent": "purple",
-    "link": "https://landingpage-leticia.vercel.app",
-    "category": "sites",
+    "image": "/listas_vip_mockup.png",
+    "tags": ["React", "Node.js", "Tailwind CSS", "Full-Stack"],
+    "icon": "crown",
+    "accent": "amber",
+    "link": "https://listas-vip.vercel.app/",
+    "category": "systems",
+    "featured": false,
     "source": "manual"
   },
   {
@@ -160,19 +221,78 @@
       "en": "Arauco Turismo"
     },
     "subtitle": {
-      "pt-BR": "Turismo para o Chile",
+      "pt-BR": "Plataforma de Turismo para o Chile",
       "en": "Chile Tourism Platform"
     },
+    "impact": {
+      "pt-BR": "Catálogo dinâmico de roteiros com Next.js + Prisma + MariaDB",
+      "en": "Dynamic tour catalog with Next.js + Prisma + MariaDB"
+    },
     "description": {
-      "pt-BR": "Plataforma desenvolvida para a agência Arauco Turismo, facilitando a exploração e agendamento de pacotes e passeios turísticos para o Chile. Conta com um catálogo rico e design focado na experiência do usuário.",
-      "en": "Platform developed for the Arauco Turismo agency, making it easy to explore and book tour packages to Chile. Features a rich catalog and a user-experience focused design."
+      "pt-BR": "Plataforma desenvolvida para a agência Arauco Turismo explorar e reservar pacotes e passeios no Chile, com catálogo gerenciável e foco em conversão.",
+      "en": "Web platform built for Arauco Turismo to showcase and book tour packages in Chile, featuring a database-driven catalog and conversion-focused UX."
     },
     "image": "/arauco_turismo_mockup.png",
-    "tags": ["Next.js", "React", "Prisma", "Tailwind CSS", "MariaDB"],
+    "tags": ["Next.js", "Prisma", "MariaDB", "Tailwind CSS"],
     "icon": "plane",
     "accent": "emerald",
     "link": "https://araucoturismo.com.br",
     "category": "sites",
+    "featured": false,
+    "source": "manual"
+  },
+  {
+    "id": "site-advogado",
+    "title": {
+      "pt-BR": "Márcio Lopes Advocacia",
+      "en": "Márcio Lopes Law Firm"
+    },
+    "subtitle": {
+      "pt-BR": "Presença Digital & SEO",
+      "en": "Digital Presence & SEO"
+    },
+    "impact": {
+      "pt-BR": "Carregamento rápido, SEO técnico e conversão direta",
+      "en": "Fast load times, technical SEO & direct lead conversion"
+    },
+    "description": {
+      "pt-BR": "Site institucional sob medida para escritório de advocacia, priorizando clareza de serviços, performance e captação direta de clientes.",
+      "en": "Tailored institutional website for a law firm prioritizing service clarity, fast performance, and direct client acquisition."
+    },
+    "image": "/site_advogado_mockup.png",
+    "tags": ["React", "Vite", "Tailwind CSS", "SEO"],
+    "icon": "globe",
+    "accent": "cyan",
+    "link": "https://www.marciolopesadv.com.br/",
+    "category": "sites",
+    "featured": false,
+    "source": "manual"
+  },
+  {
+    "id": "site-estetica",
+    "title": {
+      "pt-BR": "Clínica de Estética",
+      "en": "Aesthetic Clinic"
+    },
+    "subtitle": {
+      "pt-BR": "Landing Page de Conversão",
+      "en": "Conversion Landing Page"
+    },
+    "impact": {
+      "pt-BR": "Catálogo de procedimentos com agendamento em 1 clique",
+      "en": "Treatment showcase with 1-click booking flow"
+    },
+    "description": {
+      "pt-BR": "Landing page para clínica de estética focada em agendamentos, apresentando tratamentos corporais e faciais com fluxo direto para WhatsApp.",
+      "en": "Conversion-oriented aesthetic clinic landing page showcasing facial and body treatments with direct WhatsApp booking."
+    },
+    "image": "/site_estetica_mockup.png",
+    "tags": ["Next.js", "React", "Tailwind CSS", "UI/UX"],
+    "icon": "sparkles",
+    "accent": "purple",
+    "link": "https://landingpage-leticia.vercel.app",
+    "category": "sites",
+    "featured": false,
     "source": "manual"
   }
 ]
