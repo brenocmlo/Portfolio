@@ -15,11 +15,11 @@ export default function IsometricScene() {
 
   // Animated bars on right analytics panel (skewY(28.8deg))
   const chartBars = [
-    { x: 0, h: 22, color: '#38bdf8', delay: '0s' },
-    { x: 9.5, h: 34, color: '#2dd4bf', delay: '0.35s' },
-    { x: 19, h: 26, color: '#38bdf8', delay: '0.7s' },
-    { x: 28.5, h: 38, color: '#fbbf24', delay: '1.05s' },
-    { x: 38, h: 42, color: '#2dd4bf', delay: '1.4s' },
+    { x: 0, h: 22, minH: 6, color: '#38bdf8', delay: '0s' },
+    { x: 9.5, h: 34, minH: 9, color: '#2dd4bf', delay: '0.35s' },
+    { x: 19, h: 26, minH: 7, color: '#38bdf8', delay: '0.7s' },
+    { x: 28.5, h: 38, minH: 10, color: '#fbbf24', delay: '1.05s' },
+    { x: 38, h: 42, minH: 11, color: '#2dd4bf', delay: '1.4s' },
   ];
 
   return (
@@ -33,7 +33,7 @@ export default function IsometricScene() {
         className="w-full h-full object-contain mask-radial-fade block"
       />
 
-      {/* Precision SVG animation overlay mapped to 800x800 image coordinates */}
+      {/* iOS Safari + Android + Desktop native SVG animation overlay (viewBox 800x800) */}
       <svg
         viewBox="0 0 800 800"
         className="absolute inset-0 w-full h-full pointer-events-none"
@@ -41,40 +41,39 @@ export default function IsometricScene() {
       >
         <defs>
           <linearGradient id="screenGlow" x1="0%" y1="100%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#2dd4bf" stopOpacity="0.28" />
+            <stop offset="0%" stopColor="#2dd4bf" stopOpacity="0.3" />
             <stop offset="100%" stopColor="#38bdf8" stopOpacity="0" />
           </linearGradient>
           <linearGradient id="codeMaskBg" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stopColor="#152236" />
             <stop offset="100%" stopColor="#0f1929" />
           </linearGradient>
-          <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
-            <feGaussianBlur stdDeviation="2.5" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
         </defs>
 
-        {/* 1. LEFT PANEL: Live typing colored code lines in isometric perspective */}
+        {/* 1. LEFT PANEL: Live typing colored code lines (SMIL width animate — 100% iOS Safari compatible) */}
         <g transform="translate(174, 218) skewY(-28.5)">
-          {/* Clean dark canvas over static code lines */}
           <rect x="-4" y="-6" width="136" height="128" rx="4" fill="url(#codeMaskBg)" opacity="0.96" />
 
           {codeLines.map((line, idx) => (
             <g key={idx} transform={`translate(4, ${line.y})`}>
-              <rect
-                x="0"
-                y="0"
-                width={line.w}
-                height="5.5"
-                rx="2.75"
-                fill={line.color}
-                className="iso-code-line"
-                style={{ animationDelay: line.delay }}
-              />
-              {/* Secondary token on wider lines */}
+              <rect x="0" y="0" width={line.w} height="5.5" rx="2.75" fill={line.color}>
+                <animate
+                  attributeName="width"
+                  values={`6;${line.w};${line.w};6`}
+                  keyTimes="0;0.35;0.82;1"
+                  dur="3.6s"
+                  begin={line.delay}
+                  repeatCount="indefinite"
+                />
+                <animate
+                  attributeName="opacity"
+                  values="0.35;1;1;0.35"
+                  keyTimes="0;0.35;0.82;1"
+                  dur="3.6s"
+                  begin={line.delay}
+                  repeatCount="indefinite"
+                />
+              </rect>
               {line.w > 60 && (
                 <rect
                   x={line.w + 6}
@@ -83,29 +82,47 @@ export default function IsometricScene() {
                   height="5.5"
                   rx="2.75"
                   fill={idx % 2 === 0 ? '#e2e8f0' : '#fbbf24'}
-                  opacity="0.85"
-                  className="iso-code-line"
-                  style={{ animationDelay: `${parseFloat(line.delay) + 0.15}s` }}
-                />
+                >
+                  <animate
+                    attributeName="opacity"
+                    values="0;0;0.9;0.9;0"
+                    keyTimes="0;0.32;0.42;0.82;1"
+                    dur="3.6s"
+                    begin={line.delay}
+                    repeatCount="indefinite"
+                  />
+                </rect>
               )}
             </g>
           ))}
 
-          {/* Active blinking typing cursor moving down the code */}
-          <rect
-            x="4"
-            y="0"
-            width="4"
-            height="8"
-            rx="1"
-            fill="#2dd4bf"
-            filter="url(#softGlow)"
-            className="iso-code-cursor"
-          />
+          {/* Active blinking typing cursor moving down lines */}
+          <rect x="70" y="0" width="4.5" height="8" rx="1" fill="#2dd4bf">
+            <animate
+              attributeName="x"
+              values="70;106;94;114;98;70"
+              dur="3.6s"
+              calcMode="discrete"
+              repeatCount="indefinite"
+            />
+            <animate
+              attributeName="y"
+              values="0;12;36;60;84;0"
+              dur="3.6s"
+              calcMode="discrete"
+              repeatCount="indefinite"
+            />
+            <animate
+              attributeName="opacity"
+              values="1;0.2;1"
+              dur="0.6s"
+              repeatCount="indefinite"
+            />
+          </rect>
         </g>
 
         {/* Subtle pulse on </> floating badge */}
-        <g transform="translate(324, 152) skewY(-28.5)" className="iso-badge-pulse">
+        <g transform="translate(324, 152) skewY(-28.5)">
           <rect
             x="0"
             y="0"
@@ -115,13 +132,13 @@ export default function IsometricScene() {
             fill="none"
             stroke="#2dd4bf"
             strokeWidth="2"
-            filter="url(#softGlow)"
-          />
+          >
+            <animate attributeName="opacity" values="0.2;0.9;0.2" dur="3s" repeatCount="indefinite" />
+          </rect>
         </g>
 
-        {/* 2. RIGHT PANEL: Rising animated bar chart + live drawing trend line */}
+        {/* 2. RIGHT PANEL: Rising animated bar chart (SMIL height & y animate — iOS Safari safe) */}
         <g transform="translate(544, 154) skewY(28.8)">
-          {/* Clean backdrop over static bars */}
           <rect x="-2" y="0" width="52" height="44" rx="2" fill="#132135" opacity="0.95" />
           {chartBars.map((bar, idx) => (
             <rect
@@ -132,79 +149,127 @@ export default function IsometricScene() {
               height={bar.h}
               rx="1.5"
               fill={bar.color}
-              className="iso-bar-rise"
-              style={{
-                transformBox: 'fill-box',
-                transformOrigin: 'bottom center',
-                animationDelay: bar.delay,
-              }}
-            />
+            >
+              <animate
+                attributeName="height"
+                values={`${bar.minH};${bar.h};${bar.h};${bar.minH}`}
+                keyTimes="0;0.45;0.75;1"
+                dur="2.8s"
+                begin={bar.delay}
+                repeatCount="indefinite"
+              />
+              <animate
+                attributeName="y"
+                values={`${42 - bar.minH};${42 - bar.h};${42 - bar.h};${42 - bar.minH}`}
+                keyTimes="0;0.45;0.75;1"
+                dur="2.8s"
+                begin={bar.delay}
+                repeatCount="indefinite"
+              />
+            </rect>
           ))}
         </g>
 
-        {/* Animated trend lines & glowing data nodes on right panel */}
-        <g filter="url(#softGlow)">
+        {/* Animated trend lines & pulsing peak nodes */}
+        <g>
           <polyline
             points="540,244 564,232 584,257 606,238 628,267 654,245"
             fill="none"
             stroke="#fbbf24"
-            strokeWidth="2.6"
+            strokeWidth="2.8"
             strokeLinecap="round"
             strokeLinejoin="round"
-            className="iso-trend-line"
-          />
+            strokeDasharray="180"
+          >
+            <animate
+              attributeName="stroke-dashoffset"
+              values="180;0;0;-180"
+              keyTimes="0;0.45;0.85;1"
+              dur="3.6s"
+              repeatCount="indefinite"
+            />
+          </polyline>
           <polyline
             points="540,252 564,245 584,268 606,253 628,278 654,262"
             fill="none"
             stroke="#2dd4bf"
-            strokeWidth="2"
+            strokeWidth="2.2"
             strokeLinecap="round"
             strokeLinejoin="round"
-            className="iso-trend-line-alt"
-          />
-          {/* Pulsing peak nodes */}
-          <circle cx="564" cy="232" r="3.5" fill="#fbbf24" className="iso-node-pulse" />
-          <circle cx="606" cy="238" r="3.5" fill="#fbbf24" className="iso-node-pulse" style={{ animationDelay: '0.6s' }} />
-          <circle cx="654" cy="245" r="4" fill="#2dd4bf" className="iso-node-pulse" style={{ animationDelay: '1.2s' }} />
+            strokeDasharray="180"
+          >
+            <animate
+              attributeName="stroke-dashoffset"
+              values="180;0;0;-180"
+              keyTimes="0;0.45;0.85;1"
+              dur="3.6s"
+              begin="0.45s"
+              repeatCount="indefinite"
+            />
+          </polyline>
+
+          <circle cx="564" cy="232" r="3.5" fill="#fbbf24">
+            <animate attributeName="r" values="2.5;4.5;2.5" dur="2.2s" repeatCount="indefinite" />
+            <animate attributeName="opacity" values="0.4;1;0.4" dur="2.2s" repeatCount="indefinite" />
+          </circle>
+          <circle cx="606" cy="238" r="3.5" fill="#fbbf24">
+            <animate attributeName="r" values="2.5;4.5;2.5" dur="2.2s" begin="0.6s" repeatCount="indefinite" />
+            <animate attributeName="opacity" values="0.4;1;0.4" dur="2.2s" begin="0.6s" repeatCount="indefinite" />
+          </circle>
+          <circle cx="654" cy="245" r="4" fill="#2dd4bf">
+            <animate attributeName="r" values="2.8;5;2.8" dur="2.2s" begin="1.2s" repeatCount="indefinite" />
+            <animate attributeName="opacity" values="0.4;1;0.4" dur="2.2s" begin="1.2s" repeatCount="indefinite" />
+          </circle>
         </g>
 
-        {/* 3. TYPING LIFE: Laptop screen reflection + alternating keystroke highlights */}
-        <polygon
-          points="296,348 390,418 354,312"
-          fill="url(#screenGlow)"
-          className="iso-screen-flicker"
-        />
+        {/* 3. TYPING LIFE: Laptop screen reflection + rhythmic keystroke glow */}
+        <polygon points="296,348 390,418 354,312" fill="url(#screenGlow)">
+          <animate attributeName="opacity" values="0.35;0.78;0.35" dur="1.4s" repeatCount="indefinite" />
+        </polygon>
 
-        {/* Rhythmic keystroke glow pulses under left & right hands */}
-        <g filter="url(#softGlow)">
-          <ellipse cx="366" cy="396" rx="11" ry="6" fill="#2dd4bf" className="iso-key-left" />
-          <ellipse cx="395" cy="415" rx="12" ry="6.5" fill="#38bdf8" className="iso-key-right" />
-          <ellipse cx="381" cy="406" rx="9" ry="5" fill="#67e8f9" className="iso-key-mid" />
-        </g>
+        <ellipse cx="366" cy="396" rx="11" ry="6" fill="#2dd4bf">
+          <animate attributeName="opacity" values="0.08;0.55;0.08" dur="0.34s" repeatCount="indefinite" />
+        </ellipse>
+        <ellipse cx="395" cy="415" rx="12" ry="6.5" fill="#38bdf8">
+          <animate attributeName="opacity" values="0.08;0.55;0.08" dur="0.34s" begin="0.17s" repeatCount="indefinite" />
+        </ellipse>
+        <ellipse cx="381" cy="406" rx="9" ry="5" fill="#67e8f9">
+          <animate attributeName="opacity" values="0.08;0.5;0.08" dur="0.51s" begin="0.08s" repeatCount="indefinite" />
+        </ellipse>
 
-        {/* Subtle data sparks rising from laptop toward code & charts */}
-        <circle cx="330" cy="340" r="2.5" fill="#2dd4bf" className="iso-spark-1" />
-        <circle cx="485" cy="310" r="2.5" fill="#fbbf24" className="iso-spark-2" />
-        <circle cx="355" cy="320" r="2" fill="#38bdf8" className="iso-spark-3" />
+        {/* Data sparks rising from laptop */}
+        <circle cx="330" cy="340" r="2.6" fill="#2dd4bf">
+          <animate attributeName="cy" values="352;304" dur="2.6s" repeatCount="indefinite" />
+          <animate attributeName="cx" values="334;316" dur="2.6s" repeatCount="indefinite" />
+          <animate attributeName="opacity" values="0;0.9;0" dur="2.6s" repeatCount="indefinite" />
+        </circle>
+        <circle cx="485" cy="310" r="2.6" fill="#fbbf24">
+          <animate attributeName="cy" values="326;278" dur="3.1s" begin="0.9s" repeatCount="indefinite" />
+          <animate attributeName="cx" values="482;502" dur="3.1s" begin="0.9s" repeatCount="indefinite" />
+          <animate attributeName="opacity" values="0;0.9;0" dur="3.1s" begin="0.9s" repeatCount="indefinite" />
+        </circle>
 
-        {/* Subtle coffee steam rising from mug */}
+        {/* Coffee steam */}
         <path
           d="M490,416 Q486,406 492,396"
           fill="none"
           stroke="#cbd5e1"
           strokeWidth="1.6"
           strokeLinecap="round"
-          className="iso-steam"
-        />
+        >
+          <animateTransform attributeName="transform" type="translate" values="0,4; 0,-12" dur="2.6s" repeatCount="indefinite" />
+          <animate attributeName="opacity" values="0;0.48;0" dur="2.6s" repeatCount="indefinite" />
+        </path>
         <path
           d="M498,414 Q502,404 496,393"
           fill="none"
           stroke="#cbd5e1"
           strokeWidth="1.4"
           strokeLinecap="round"
-          className="iso-steam"
-          style={{ animationDelay: '1.1s' }}
-        />
+        >
+          <animateTransform attributeName="transform" type="translate" values="0,4; 0,-12" dur="2.6s" begin="1.1s" repeatCount="indefinite" />
+          <animate attributeName="opacity" values="0;0.45;0" dur="2.6s" begin="1.1s" repeatCount="indefinite" />
+        </path>
       </svg>
     </div>
   );
