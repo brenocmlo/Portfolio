@@ -200,14 +200,14 @@ export default function Projects() {
                     <DataDiagramCover type={project.visualType} />
                   </div>
                 ) : project.image ? (
-                  <div className="rounded-lg overflow-hidden border border-slate-800/80 aspect-[16/8.5] bg-bg-darker">
+                  <div className="rounded-lg overflow-hidden border border-slate-800/80 aspect-[16/10] bg-[#0b1120]">
                     <img
                       src={project.image}
                       alt={title}
                       width={1200}
-                      height={638}
+                      height={750}
                       decoding="async"
-                      className="w-full h-full object-cover"
+                      className={`w-full h-full ${project.id === 'arauco-turismo' ? 'object-contain' : 'object-cover object-top'}`}
                       loading="lazy"
                     />
                   </div>
