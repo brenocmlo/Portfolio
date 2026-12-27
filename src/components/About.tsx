@@ -28,17 +28,28 @@ export default function About() {
         {t('about.title')}
       </h2>
 
-      <div className="space-y-4 text-[15.5px] leading-relaxed text-slate-300 max-w-[65ch]">
-        <p>{t('about.bio1')}</p>
-        <p>
-          {t('about.bio2Prefix')}
-          <strong className="font-semibold text-white">Gogroup Brasil</strong>
-          {t('about.bio2Mid1')}
-          <strong className="font-semibold text-white">Banco do Nordeste (BNB)</strong>
-          {t('about.bio2Mid2')}
-          <strong className="font-semibold text-white">Obraminds</strong>
-          {t('about.bio2Suffix')}
-        </p>
+      <div className="flex flex-col sm:flex-row items-start gap-5">
+        <img
+          src="/breno-avatar.webp"
+          alt="Avatar ilustrado de Breno Tabosa"
+          width={96}
+          height={96}
+          loading="lazy"
+          decoding="async"
+          className="w-20 h-20 sm:w-24 sm:h-24 rounded-full border-2 border-teal-400/40 bg-bg-darker shrink-0 object-cover"
+        />
+        <div className="space-y-4 text-[15.5px] leading-relaxed text-slate-300 max-w-[65ch]">
+          <p>{t('about.bio1')}</p>
+          <p>
+            {t('about.bio2Prefix')}
+            <strong className="font-semibold text-white">Gogroup Brasil</strong>
+            {t('about.bio2Mid1')}
+            <strong className="font-semibold text-white">Banco do Nordeste (BNB)</strong>
+            {t('about.bio2Mid2')}
+            <strong className="font-semibold text-white">Obraminds</strong>
+            {t('about.bio2Suffix')}
+          </p>
+        </div>
       </div>
 
       {/* Compact typographic skills list (replaces heavy stacked cards) */}

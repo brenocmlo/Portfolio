@@ -4,9 +4,65 @@ import { useTranslation } from 'react-i18next';
 
 const SECTIONS = ['sobre', 'experiencia', 'projetos', 'agora', 'contato'] as const;
 
+const ROLES_PT = [
+  'Desenvolvedor Full-Stack',
+  'Engenheiro de Dados & BI',
+  'Automação & IA Aplicada',
+];
+
+const ROLES_EN = [
+  'Full-Stack Developer',
+  'Data Engineer & BI',
+  'Applied AI & Automation',
+];
+
+function useTypewriter(words: string[]) {
+  const [wordIdx, setWordIdx] = useState(0);
+  const [charIdx, setCharIdx] = useState(words[0].length);
+  const [deleting, setDeleting] = useState(false);
+
+  useEffect(() => {
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) {
+      return;
+    }
+
+    const current = words[wordIdx % words.length];
+    let delay = deleting ? 36 : 68;
+
+    if (!deleting && charIdx === current.length) {
+      delay = 1900;
+    } else if (deleting && charIdx === 0) {
+      delay = 320;
+    }
+
+    const timer = window.setTimeout(() => {
+      if (!deleting && charIdx < current.length) {
+        setCharIdx((c) => c + 1);
+      } else if (!deleting && charIdx === current.length) {
+        setDeleting(true);
+      } else if (deleting && charIdx > 0) {
+        setCharIdx((c) => c - 1);
+      } else {
+        setDeleting(false);
+        setWordIdx((i) => (i + 1) % words.length);
+      }
+    }, delay);
+
+    return () => window.clearTimeout(timer);
+  }, [charIdx, deleting, wordIdx, words]);
+
+  const activeWord = words[wordIdx % words.length];
+  return activeWord.slice(0, Math.min(charIdx, activeWord.length));
+}
+
 export default function Hero() {
   const { t, i18n } = useTranslation();
   const [activeSection, setActiveSection] = useState<string>('sobre');
+  const isEn = i18n.language.startsWith('en');
+  const typedRole = useTypewriter(isEn ? ROLES_EN : ROLES_PT);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -28,7 +84,6 @@ export default function Hero() {
     return () => observer.disconnect();
   }, []);
 
-  const isEn = i18n.language.startsWith('en');
   const toggleLanguage = () => i18n.changeLanguage(isEn ? 'pt-BR' : 'en');
   const cvPath = isEn ? '/Curriculo_Breno_Tabosa_EN.pdf' : '/Curriculo_Breno_Tabosa.pdf';
   const cvDownloadName = isEn ? 'Breno_Tabosa_CV_EN.pdf' : 'Curriculo_Breno_Tabosa.pdf';
@@ -44,22 +99,38 @@ export default function Hero() {
   return (
     <aside
       id="inicio"
-      className="lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-[40%] lg:max-w-[430px] lg:flex-col lg:justify-between lg:py-20 pt-8 pb-6"
+      className="lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-[40%] lg:max-w-[430px] lg:flex-col lg:justify-between lg:py-14 pt-6 pb-6"
     >
       <div>
-        <h1 className="font-display font-extrabold text-[clamp(2.25rem,4vw,3.1rem)] leading-[1.06] tracking-[-0.025em] text-white">
-          Breno Tabosa
-        </h1>
+        <div className="flex flex-col sm:flex-row lg:flex-col items-start sm:items-center lg:items-start gap-5 lg:gap-4">
+          <div className="flex-1">
+            <h1 className="font-display font-extrabold text-[clamp(2.25rem,3.8vw,3rem)] leading-[1.06] tracking-[-0.025em] text-white">
+              Breno Tabosa
+            </h1>
 
-        <p className="mt-2.5 text-base font-semibold text-accent-teal">
-          {t('hero.role')}
-        </p>
+            <p className="mt-2 text-base font-mono font-medium text-accent-teal min-h-[26px]" aria-live="polite">
+              <span>{typedRole}</span>
+              <span className="typewriter-cursor" aria-hidden="true" />
+            </p>
 
-        <p className="mt-1 text-sm text-slate-400">
-          {t('hero.currentCompany')}
-        </p>
+            <p className="mt-1 text-sm text-slate-400">
+              {t('hero.currentCompany')}
+            </p>
+          </div>
 
-        <p className="mt-5 text-[15px] leading-relaxed text-slate-300 max-w-md">
+          {/* Personalized Isometric Illustration (floating smoothly) */}
+          <div className="w-44 sm:w-48 lg:w-52 shrink-0 self-center sm:self-auto lg:self-start -my-2">
+            <img
+              src="/breno-isometric.webp"
+              alt="Ilustração isométrica de Breno Tabosa programando e analisando dados"
+              width={800}
+              height={800}
+              className="w-full h-auto animate-float mask-radial-fade select-none"
+            />
+          </div>
+        </div>
+
+        <p className="mt-3 text-[15px] leading-relaxed text-slate-300 max-w-md">
           {t('hero.pitchPrefix')}
           <strong className="font-semibold text-white">{t('hero.pitchHighlight1')}</strong>
           {t('hero.pitchMiddle')}
@@ -67,8 +138,8 @@ export default function Hero() {
           {t('hero.pitchSuffix')}
         </p>
 
-        {/* Data-signature bar: compact visual breakdown of work focus */}
-        <div className="mt-6 max-w-sm">
+        {/* Data-signature bar */}
+        <div className="mt-5 max-w-sm">
           <div className="flex items-center justify-between text-[11px] font-mono text-slate-400 mb-1.5">
             <span>{t('hero.dataSignalLabel')}</span>
             <span className="text-slate-500">40 · 40 · 20</span>
@@ -112,16 +183,16 @@ export default function Hero() {
           </a>
         </div>
 
-        {/* Desktop Vertical Navigation (Brittany-style active indicator) */}
-        <nav aria-label="Navegação principal" className="hidden lg:block mt-10">
-          <ul className="space-y-1">
+        {/* Desktop Vertical Navigation */}
+        <nav aria-label="Navegação principal" className="hidden lg:block mt-6">
+          <ul className="space-y-0.5">
             {navItems.map((item) => {
               const isActive = activeSection === item.id;
               return (
                 <li key={item.id}>
                   <a
                     href={`#${item.id}`}
-                    className={`group flex items-center py-2 text-xs font-mono uppercase tracking-[0.14em] transition-colors ${
+                    className={`group flex items-center py-1.5 text-xs font-mono uppercase tracking-[0.14em] transition-colors ${
                       isActive ? 'text-white font-medium' : 'text-slate-400 hover:text-slate-200'
                     }`}
                   >
@@ -142,7 +213,7 @@ export default function Hero() {
       </div>
 
       {/* Bottom utilities: Desktop lang/CV + Social icons (>= 44px) */}
-      <div className="mt-6 lg:mt-8 space-y-4">
+      <div className="mt-5 lg:mt-6 space-y-3">
         <div className="hidden lg:flex items-center gap-2.5">
           <a
             href={cvPath}

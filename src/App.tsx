@@ -14,7 +14,7 @@ function App() {
     window.location.hostname !== '127.0.0.1';
 
   return (
-    <div className="min-h-screen bg-bg-dark text-slate-200 selection:bg-teal-400/20 selection:text-teal-200">
+    <div className="min-h-screen bg-bg-dark bg-starfield text-slate-200 selection:bg-teal-400/20 selection:text-teal-200">
       {/* Compact Header for Mobile & Tablet (< lg) */}
       <Header />
 

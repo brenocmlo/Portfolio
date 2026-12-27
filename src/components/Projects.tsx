@@ -207,7 +207,7 @@ export default function Projects() {
                       width={1200}
                       height={750}
                       decoding="async"
-                      className={`w-full h-full ${project.id === 'arauco-turismo' ? 'object-contain' : 'object-cover object-top'}`}
+                      className="w-full h-full object-cover object-top"
                       loading="lazy"
                     />
                   </div>
