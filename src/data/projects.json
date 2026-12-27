@@ -1,5 +1,32 @@
 [
   {
+    "id": "portfolio-que-se-atualiza-sozinho",
+    "title": {
+      "pt-BR": "Portfólio que se atualiza sozinho",
+      "en": "Portfólio que se atualiza sozinho"
+    },
+    "subtitle": {
+      "pt-BR": "Automação com GitHub Actions e IA",
+      "en": "Automação com GitHub Actions e IA"
+    },
+    "description": {
+      "pt-BR": "Atualizar o portfólio a cada projeto novo era um trabalho manual que sempre ficava para depois. Automatizei o fluxo: um evento disparado a partir do post do projeto atualiza a base de projetos, valida o build e abre um Pull Request pronto para revisão. O mesmo workflow sincroniza todo dia os repositórios marcados com o tópico portfolio.",
+      "en": "Atualizar o portfólio a cada projeto novo era um trabalho manual que sempre ficava para depois. Automatizei o fluxo: um evento disparado a partir do post do projeto atualiza a base de projetos, valida o build e abre um Pull Request pronto para revisão. O mesmo workflow sincroniza todo dia os repositórios marcados com o tópico portfolio."
+    },
+    "image": null,
+    "tags": [
+      "GitHub Actions",
+      "Automação",
+      "Next.js",
+      "IA"
+    ],
+    "icon": "code",
+    "accent": "cyan",
+    "link": "https://www.linkedin.com/feed/update/urn:li:activity:7543088478503239680/",
+    "category": "systems",
+    "source": "muse-linkedin"
+  },
+  {
     "id": "etl-oficios-ras",
     "title": {
       "pt-BR": "Pipelines ETL & Painéis RAS / Infra-RAS",
@@ -20,18 +47,32 @@
     "caseStudy": {
       "pt-BR": {
         "problem": "Geração de ofícios e acompanhamento de indicadores dependiam de extrações manuais repetitivas em múltiplas bases.",
-        "architecture": ["Extração & otimização SQL Server", "Tratamento e regras de negócio no Data Manager & RStudio", "Consolidação automatizada de ofícios + painéis Power BI"],
+        "architecture": [
+          "Extração & otimização SQL Server",
+          "Tratamento e regras de negócio no Data Manager & RStudio",
+          "Consolidação automatizada de ofícios + painéis Power BI"
+        ],
         "outcome": "Dados saneados, ofícios padronizados com rastreabilidade completa e painéis confiáveis para decisão operacional. (Estudo de arquitetura — sem dados internos.)"
       },
       "en": {
         "problem": "Official-letter generation and KPI monitoring relied on repetitive manual extractions across multiple databases.",
-        "architecture": ["SQL Server extraction & query tuning", "Business-rule cleansing via Data Manager & RStudio", "Automated document output + Power BI executive dashboards"],
+        "architecture": [
+          "SQL Server extraction & query tuning",
+          "Business-rule cleansing via Data Manager & RStudio",
+          "Automated document output + Power BI executive dashboards"
+        ],
         "outcome": "Clean, consistent datasets, standardized traceable outputs, and reliable operational dashboards. (Architecture overview — no internal data.)"
       }
     },
     "image": null,
     "visualType": "etl-pipeline",
-    "tags": ["SQL Server", "RStudio", "Data Manager", "Power BI", "ETL"],
+    "tags": [
+      "SQL Server",
+      "RStudio",
+      "Data Manager",
+      "Power BI",
+      "ETL"
+    ],
     "icon": "database",
     "accent": "emerald",
     "link": null,
@@ -60,18 +101,32 @@
     "caseStudy": {
       "pt-BR": {
         "problem": "Divergências sutis de preço, prazo ou escopo entre proposta aprovada e contrato final passavam despercebidas na revisão manual.",
-        "architecture": ["Ingestão de PDFs (proposta + contrato) via n8n", "Extração estruturada e comparação semântica com LLM", "Relatório automático de divergências por severidade"],
+        "architecture": [
+          "Ingestão de PDFs (proposta + contrato) via n8n",
+          "Extração estruturada e comparação semântica com LLM",
+          "Relatório automático de divergências por severidade"
+        ],
         "outcome": "Mitigação de risco contratual e ganho expressivo de velocidade na governança comercial."
       },
       "en": {
         "problem": "Subtle pricing, deadline, or scope mismatches between approved proposals and final contracts slipped past manual review.",
-        "architecture": ["PDF ingestion (proposal + contract) via n8n", "Structured extraction & semantic comparison with LLM", "Automated discrepancy report ranked by severity"],
+        "architecture": [
+          "PDF ingestion (proposal + contract) via n8n",
+          "Structured extraction & semantic comparison with LLM",
+          "Automated discrepancy report ranked by severity"
+        ],
         "outcome": "Lower contractual risk and faster commercial governance before formalization."
       }
     },
     "image": null,
     "visualType": "ai-workflow",
-    "tags": ["n8n", "LLMs", "TypeScript", "Next.js", "Automação"],
+    "tags": [
+      "n8n",
+      "LLMs",
+      "TypeScript",
+      "Next.js",
+      "Automação"
+    ],
     "icon": "bot",
     "accent": "amber",
     "link": null,
@@ -98,7 +153,13 @@
       "en": "Glass and frame construction teams struggled with scattered spreadsheets across quotes, site measurements, and billing. Built a Next.js + Supabase platform with automated document extraction via Telegram, n8n, and Gemini."
     },
     "image": "/gc_sistema_mockup.webp",
-    "tags": ["Next.js", "TypeScript", "Supabase", "n8n", "Gemini"],
+    "tags": [
+      "Next.js",
+      "TypeScript",
+      "Supabase",
+      "n8n",
+      "Gemini"
+    ],
     "icon": "building",
     "accent": "cyan",
     "link": "https://gc-sistema-nine.vercel.app",
@@ -125,7 +186,13 @@
       "en": "Clinics wasted time juggling schedules, patient progress, and billing across separate tools. Built a Full-Stack SaaS with electronic medical records, visual rehab tracking, and Google Calendar + WhatsApp integrations."
     },
     "image": "/somosfisio_mockup.webp",
-    "tags": ["React", "Node.js", "PostgreSQL", "Tailwind CSS", "SaaS"],
+    "tags": [
+      "React",
+      "Node.js",
+      "PostgreSQL",
+      "Tailwind CSS",
+      "SaaS"
+    ],
     "icon": "calendar",
     "accent": "purple",
     "link": "https://somosfisio.com.br",
@@ -152,7 +219,13 @@
       "en": "Real estate agents struggled to qualify leads and match them to inventory fast enough. Built an AI CRM using local Ollama LLMs for automated lead qualification and personalized property matching."
     },
     "image": "/correai_mockup.webp",
-    "tags": ["Next.js", "Node.js", "Ollama", "Tailwind CSS", "IA"],
+    "tags": [
+      "Next.js",
+      "Node.js",
+      "Ollama",
+      "Tailwind CSS",
+      "IA"
+    ],
     "icon": "bot",
     "accent": "cyan",
     "link": null,
@@ -179,7 +252,12 @@
       "en": "Operations platform for law firms centralizing clients, legal fee tracking, hearing schedules, file attachments, and WhatsApp communication."
     },
     "image": "/crm_juridico_mockup.webp",
-    "tags": ["TypeScript", "Next.js", "Supabase", "WhatsApp API"],
+    "tags": [
+      "TypeScript",
+      "Next.js",
+      "Supabase",
+      "WhatsApp API"
+    ],
     "icon": "scale",
     "accent": "indigo",
     "link": "https://sistema-advocacia-marcio.vercel.app/financeiro",
@@ -206,7 +284,12 @@
       "en": "Full-Stack web app replacing paper guest lists at events with frictionless guest signup and real-time door check-in metrics for promoters."
     },
     "image": "/listas_vip_mockup.webp",
-    "tags": ["React", "Node.js", "Tailwind CSS", "Full-Stack"],
+    "tags": [
+      "React",
+      "Node.js",
+      "Tailwind CSS",
+      "Full-Stack"
+    ],
     "icon": "crown",
     "accent": "amber",
     "link": "https://listas-vip.vercel.app/",
@@ -233,7 +316,12 @@
       "en": "Web platform built for Arauco Turismo to showcase and book tour packages in Chile, featuring a database-driven catalog and conversion-focused UX."
     },
     "image": "/arauco_turismo_mockup.webp",
-    "tags": ["Next.js", "Prisma", "MariaDB", "Tailwind CSS"],
+    "tags": [
+      "Next.js",
+      "Prisma",
+      "MariaDB",
+      "Tailwind CSS"
+    ],
     "icon": "plane",
     "accent": "emerald",
     "link": "https://araucoturismo.com.br",
@@ -260,7 +348,12 @@
       "en": "Tailored institutional website for a law firm prioritizing service clarity, fast performance, and direct client acquisition."
     },
     "image": "/site_advogado_mockup.webp",
-    "tags": ["React", "Vite", "Tailwind CSS", "SEO"],
+    "tags": [
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "SEO"
+    ],
     "icon": "globe",
     "accent": "cyan",
     "link": "https://www.marciolopesadv.com.br/",
@@ -287,7 +380,12 @@
       "en": "Conversion-oriented aesthetic clinic landing page showcasing facial and body treatments with direct WhatsApp booking."
     },
     "image": "/site_estetica_mockup.webp",
-    "tags": ["Next.js", "React", "Tailwind CSS", "UI/UX"],
+    "tags": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "UI/UX"
+    ],
     "icon": "sparkles",
     "accent": "purple",
     "link": "https://landingpage-leticia.vercel.app",
