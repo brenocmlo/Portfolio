@@ -26,14 +26,24 @@ function useTypewriter(words: string[]) {
     const prefersReduced =
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Even when Reduce Motion / Low Power Mode is active on mobile,
+    // gently rotate between roles every 2.8s instead of freezing on the first one.
     if (prefersReduced) {
-      return;
+      const interval = window.setInterval(() => {
+        setWordIdx((i) => {
+          const next = (i + 1) % words.length;
+          setCharIdx(words[next].length);
+          return next;
+        });
+      }, 2800);
+      return () => window.clearInterval(interval);
     }
 
     const current = words[wordIdx % words.length];
     let delay = deleting ? 36 : 68;
 
-    if (!deleting && charIdx === current.length) {
+    if (!deleting && charIdx >= current.length) {
       delay = 1900;
     } else if (deleting && charIdx === 0) {
       delay = 320;
@@ -42,7 +52,7 @@ function useTypewriter(words: string[]) {
     const timer = window.setTimeout(() => {
       if (!deleting && charIdx < current.length) {
         setCharIdx((c) => c + 1);
-      } else if (!deleting && charIdx === current.length) {
+      } else if (!deleting && charIdx >= current.length) {
         setDeleting(true);
       } else if (deleting && charIdx > 0) {
         setCharIdx((c) => c - 1);
