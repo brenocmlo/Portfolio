@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Download, Languages, Mail } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import IsometricScene from './IsometricScene';
 
 const SECTIONS = ['sobre', 'experiencia', 'projetos', 'agora', 'contato'] as const;
 
@@ -118,15 +119,9 @@ export default function Hero() {
             </p>
           </div>
 
-          {/* Personalized Isometric Illustration (floating smoothly) */}
-          <div className="w-44 sm:w-48 lg:w-52 shrink-0 self-center sm:self-auto lg:self-start -my-2">
-            <img
-              src="/breno-isometric.webp"
-              alt="Ilustração isométrica de Breno Tabosa programando e analisando dados"
-              width={800}
-              height={800}
-              className="w-full h-auto animate-float mask-radial-fade select-none"
-            />
+          {/* Personalized Animated Isometric Illustration */}
+          <div className="w-52 sm:w-56 lg:w-60 shrink-0 self-center sm:self-auto lg:self-start -my-3">
+            <IsometricScene />
           </div>
         </div>
 
