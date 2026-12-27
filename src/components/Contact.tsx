@@ -73,6 +73,15 @@ export default function Contact() {
           LinkedIn
           <ArrowUpRight className="w-3.5 h-3.5" />
         </a>
+        <a
+          href="https://github.com/brenocmlo"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-lg text-sm font-medium text-slate-200 bg-bg-surface border border-slate-800 hover:border-slate-600 transition-colors"
+        >
+          GitHub
+          <ArrowUpRight className="w-3.5 h-3.5" />
+        </a>
       </div>
 
       {/* Compact Contact Form */}

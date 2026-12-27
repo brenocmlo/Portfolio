@@ -100,32 +100,32 @@ export default function Hero() {
   return (
     <aside
       id="inicio"
-      className="lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-[40%] lg:max-w-[430px] lg:flex-col lg:justify-between lg:py-14 pt-6 pb-6"
+      className="lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-[40%] lg:max-w-[430px] lg:flex-col lg:justify-between lg:py-8 xl:py-12 pt-6 pb-6"
     >
       <div>
-        <div className="flex flex-col sm:flex-row lg:flex-col items-start sm:items-center lg:items-start gap-5 lg:gap-4">
+        <div className="flex flex-col sm:flex-row lg:flex-col items-start sm:items-center lg:items-start gap-4 lg:gap-2">
           <div className="flex-1">
-            <h1 className="font-display font-extrabold text-[clamp(2.25rem,3.8vw,3rem)] leading-[1.06] tracking-[-0.025em] text-white">
+            <h1 className="font-display font-extrabold text-[clamp(2.1rem,3.5vw,2.85rem)] leading-[1.06] tracking-[-0.025em] text-white">
               Breno Tabosa
             </h1>
 
-            <p className="mt-2 text-base font-mono font-medium text-accent-teal min-h-[26px]" aria-live="polite">
+            <p className="mt-1.5 text-sm sm:text-base font-mono font-medium text-accent-teal min-h-[24px]" aria-live="polite">
               <span>{typedRole}</span>
               <span className="typewriter-cursor" aria-hidden="true" />
             </p>
 
-            <p className="mt-1 text-sm text-slate-400">
+            <p className="mt-0.5 text-sm text-slate-400">
               {t('hero.currentCompany')}
             </p>
           </div>
 
           {/* Personalized Animated Isometric Illustration */}
-          <div className="w-52 sm:w-56 lg:w-60 shrink-0 self-center sm:self-auto lg:self-start -my-3">
+          <div className="w-48 sm:w-52 lg:w-44 xl:w-52 shrink-0 self-center sm:self-auto lg:self-start -my-2">
             <IsometricScene />
           </div>
         </div>
 
-        <p className="mt-3 text-[15px] leading-relaxed text-slate-300 max-w-md">
+        <p className="mt-2.5 text-[14.5px] leading-relaxed text-slate-300 max-w-md">
           {t('hero.pitchPrefix')}
           <strong className="font-semibold text-white">{t('hero.pitchHighlight1')}</strong>
           {t('hero.pitchMiddle')}
@@ -134,7 +134,7 @@ export default function Hero() {
         </p>
 
         {/* Data-signature bar */}
-        <div className="mt-5 max-w-sm">
+        <div className="mt-4 max-w-sm">
           <div className="flex items-center justify-between text-[11px] font-mono text-slate-400 mb-1.5">
             <span>{t('hero.dataSignalLabel')}</span>
             <span className="text-slate-500">40 · 40 · 20</span>
@@ -144,7 +144,7 @@ export default function Hero() {
             <div className="w-[40%] bg-sky-400" title={t('hero.dataSignalData')} />
             <div className="w-[20%] bg-amber-400 rounded-r-full" title={t('hero.dataSignalAi')} />
           </div>
-          <div className="mt-2 flex items-center gap-4 text-[11px] font-mono text-slate-400">
+          <div className="mt-1.5 flex items-center gap-4 text-[11px] font-mono text-slate-400">
             <span className="inline-flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full bg-teal-400" />
               {t('hero.dataSignalWeb')}
@@ -161,7 +161,7 @@ export default function Hero() {
         </div>
 
         {/* Mobile/Tablet Quick CTAs */}
-        <div className="mt-6 flex flex-wrap items-center gap-3 lg:hidden">
+        <div className="mt-5 flex flex-wrap items-center gap-3 lg:hidden">
           <a
             href="#projetos"
             className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-lg text-sm font-semibold text-bg-dark bg-accent-teal hover:bg-teal-300 transition-colors"
@@ -179,7 +179,7 @@ export default function Hero() {
         </div>
 
         {/* Desktop Vertical Navigation */}
-        <nav aria-label="Navegação principal" className="hidden lg:block mt-6">
+        <nav aria-label="Navegação principal" className="hidden lg:block mt-4">
           <ul className="space-y-0.5">
             {navItems.map((item) => {
               const isActive = activeSection === item.id;
@@ -187,7 +187,7 @@ export default function Hero() {
                 <li key={item.id}>
                   <a
                     href={`#${item.id}`}
-                    className={`group flex items-center py-1.5 text-xs font-mono uppercase tracking-[0.14em] transition-colors ${
+                    className={`group flex items-center py-1 text-xs font-mono uppercase tracking-[0.14em] transition-colors ${
                       isActive ? 'text-white font-medium' : 'text-slate-400 hover:text-slate-200'
                     }`}
                   >
@@ -207,13 +207,13 @@ export default function Hero() {
         </nav>
       </div>
 
-      {/* Bottom utilities: Desktop lang/CV + Social icons (>= 44px) */}
-      <div className="mt-5 lg:mt-6 space-y-3">
-        <div className="hidden lg:flex items-center gap-2.5">
+      {/* Bottom utilities: Single-row CV + Lang + GitHub / LinkedIn / Email (always visible on 720p+ laptops) */}
+      <div className="mt-4 lg:mt-3 flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-800/70">
+        <div className="hidden lg:flex items-center gap-2">
           <a
             href={cvPath}
             download={cvDownloadName}
-            className="inline-flex items-center justify-center gap-2 min-h-[40px] px-4 rounded-lg text-xs font-semibold text-bg-dark bg-accent-teal hover:bg-teal-300 transition-colors"
+            className="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3.5 rounded-lg text-xs font-semibold text-bg-dark bg-accent-teal hover:bg-teal-300 transition-colors"
           >
             <Download className="w-3.5 h-3.5" />
             {t('header.downloadCv')}
@@ -228,12 +228,13 @@ export default function Hero() {
           </button>
         </div>
 
-        <div className="flex items-center gap-1 -ml-2.5 text-slate-400">
+        <div className="flex items-center gap-1 text-slate-300">
           <a
             href="https://github.com/brenocmlo"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-lg hover:bg-slate-800/70 hover:text-white transition-colors"
+            title="GitHub"
+            className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-lg border border-slate-800/80 bg-slate-900/60 hover:border-accent-teal/60 hover:text-accent-teal transition-colors"
             aria-label="GitHub Profile"
           >
             <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -245,7 +246,8 @@ export default function Hero() {
             href="https://www.linkedin.com/in/breno-camelo"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-lg hover:bg-slate-800/70 hover:text-white transition-colors"
+            title="LinkedIn"
+            className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-lg border border-slate-800/80 bg-slate-900/60 hover:border-accent-teal/60 hover:text-accent-teal transition-colors"
             aria-label="LinkedIn Profile"
           >
             <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -256,7 +258,8 @@ export default function Hero() {
           </a>
           <a
             href="mailto:brenocmesquita@gmail.com"
-            className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-lg hover:bg-slate-800/70 hover:text-white transition-colors"
+            title="E-mail"
+            className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-lg border border-slate-800/80 bg-slate-900/60 hover:border-accent-teal/60 hover:text-accent-teal transition-colors"
             aria-label="Email Breno"
           >
             <Mail className="w-5 h-5" />
