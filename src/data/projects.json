@@ -97,7 +97,7 @@
       "pt-BR": "Obras de esquadrias e vidros sofriam com planilhas soltas entre orçamento, medição e financeiro. Desenvolvi um sistema web completo em Next.js e Supabase com extração automática de documentos via Telegram, n8n e Gemini.",
       "en": "Glass and frame construction teams struggled with scattered spreadsheets across quotes, site measurements, and billing. Built a Next.js + Supabase platform with automated document extraction via Telegram, n8n, and Gemini."
     },
-    "image": "/gc_sistema_mockup.png",
+    "image": "/gc_sistema_mockup.webp",
     "tags": ["Next.js", "TypeScript", "Supabase", "n8n", "Gemini"],
     "icon": "building",
     "accent": "cyan",
@@ -124,7 +124,7 @@
       "pt-BR": "Clínicas perdiam tempo conciliando agendas, evoluções e cobranças em ferramentas separadas. Criei um SaaS Full-Stack com prontuário eletrônico, evolução visual de pacientes e integrações com Google Calendar e WhatsApp.",
       "en": "Clinics wasted time juggling schedules, patient progress, and billing across separate tools. Built a Full-Stack SaaS with electronic medical records, visual rehab tracking, and Google Calendar + WhatsApp integrations."
     },
-    "image": "/somosfisio_mockup.png",
+    "image": "/somosfisio_mockup.webp",
     "tags": ["React", "Node.js", "PostgreSQL", "Tailwind CSS", "SaaS"],
     "icon": "calendar",
     "accent": "purple",
@@ -151,7 +151,7 @@
       "pt-BR": "Corretores demoravam para triar leads e cruzar perfil com carteira de imóveis. Arquitetei um CRM com chatbots rodando LLMs locais via Ollama para qualificação automática e recomendação personalizada.",
       "en": "Real estate agents struggled to qualify leads and match them to inventory fast enough. Built an AI CRM using local Ollama LLMs for automated lead qualification and personalized property matching."
     },
-    "image": "/correai_mockup.png",
+    "image": "/correai_mockup.webp",
     "tags": ["Next.js", "Node.js", "Ollama", "Tailwind CSS", "IA"],
     "icon": "bot",
     "accent": "cyan",
@@ -178,7 +178,7 @@
       "pt-BR": "Plataforma para escritórios de advocacia centralizando clientes, fluxo financeiro de honorários, agenda de audiências, documentos anexados e comunicação via WhatsApp.",
       "en": "Operations platform for law firms centralizing clients, legal fee tracking, hearing schedules, file attachments, and WhatsApp communication."
     },
-    "image": "/crm_juridico_mockup.png",
+    "image": "/crm_juridico_mockup.webp",
     "tags": ["TypeScript", "Next.js", "Supabase", "WhatsApp API"],
     "icon": "scale",
     "accent": "indigo",
@@ -205,7 +205,7 @@
       "pt-BR": "Aplicação Full-Stack para eliminar listas em papel na portaria de eventos, com cadastro rápido para convidados e painel em tempo real de check-in para produtores.",
       "en": "Full-Stack web app replacing paper guest lists at events with frictionless guest signup and real-time door check-in metrics for promoters."
     },
-    "image": "/listas_vip_mockup.png",
+    "image": "/listas_vip_mockup.webp",
     "tags": ["React", "Node.js", "Tailwind CSS", "Full-Stack"],
     "icon": "crown",
     "accent": "amber",
@@ -232,7 +232,7 @@
       "pt-BR": "Plataforma desenvolvida para a agência Arauco Turismo explorar e reservar pacotes e passeios no Chile, com catálogo gerenciável e foco em conversão.",
       "en": "Web platform built for Arauco Turismo to showcase and book tour packages in Chile, featuring a database-driven catalog and conversion-focused UX."
     },
-    "image": "/arauco_turismo_mockup.png",
+    "image": "/arauco_turismo_mockup.webp",
     "tags": ["Next.js", "Prisma", "MariaDB", "Tailwind CSS"],
     "icon": "plane",
     "accent": "emerald",
@@ -259,7 +259,7 @@
       "pt-BR": "Site institucional sob medida para escritório de advocacia, priorizando clareza de serviços, performance e captação direta de clientes.",
       "en": "Tailored institutional website for a law firm prioritizing service clarity, fast performance, and direct client acquisition."
     },
-    "image": "/site_advogado_mockup.png",
+    "image": "/site_advogado_mockup.webp",
     "tags": ["React", "Vite", "Tailwind CSS", "SEO"],
     "icon": "globe",
     "accent": "cyan",
@@ -286,7 +286,7 @@
       "pt-BR": "Landing page para clínica de estética focada em agendamentos, apresentando tratamentos corporais e faciais com fluxo direto para WhatsApp.",
       "en": "Conversion-oriented aesthetic clinic landing page showcasing facial and body treatments with direct WhatsApp booking."
     },
-    "image": "/site_estetica_mockup.png",
+    "image": "/site_estetica_mockup.webp",
     "tags": ["Next.js", "React", "Tailwind CSS", "UI/UX"],
     "icon": "sparkles",
     "accent": "purple",

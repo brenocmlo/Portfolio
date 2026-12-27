@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/react';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -7,6 +8,11 @@ import Now from './components/Now';
 import Contact from './components/Contact';
 
 function App() {
+  const isProdHost =
+    typeof window !== 'undefined' &&
+    window.location.hostname !== 'localhost' &&
+    window.location.hostname !== '127.0.0.1';
+
   return (
     <div className="min-h-screen bg-bg-dark text-slate-200 selection:bg-teal-400/20 selection:text-teal-200">
       {/* Compact Header for Mobile & Tablet (< lg) */}
@@ -24,6 +30,7 @@ function App() {
           <Contact />
         </main>
       </div>
+      {isProdHost && <Analytics />}
     </div>
   );
 }

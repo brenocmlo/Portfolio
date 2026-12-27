@@ -12,8 +12,7 @@
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
     "@tailwindcss/vite": "^4.3.0",
-    "framer-motion": "^12.39.0",
-    "gsap": "^3.15.0",
+    "@vercel/analytics": "^2.0.1",
     "i18next": "^26.2.0",
     "i18next-browser-languagedetector": "^8.2.1",
     "lucide-react": "^1.16.0",

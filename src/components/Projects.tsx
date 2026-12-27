@@ -204,6 +204,9 @@ export default function Projects() {
                     <img
                       src={project.image}
                       alt={title}
+                      width={1200}
+                      height={638}
+                      decoding="async"
                       className="w-full h-full object-cover"
                       loading="lazy"
                     />
